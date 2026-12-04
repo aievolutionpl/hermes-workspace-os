@@ -18,3 +18,5 @@ This directory is your project workspace. Hermes still runs from your own instal
 4. Open the generated `output/garden-handoff.md` and compare it with the [reference handoff](examples/community-garden/expected-handoff.md). Check that `TASKS.md` contains the outcome and next step.
 
 For your own work, use `projects/` and `output/`. Keep verification notes in `evidence/`, report drafts in `reports/`, and proposed improvements in `learning/`; create those directories as needed. These folders, the board, context and project memory are ignored by Git. Git ignore rules do not limit agent access. Keep credentials out of the workspace, and review files before sharing them.
+
+Using another assistant or working in a chat window? / Inny agent albo sam czat? Start with [BOOTSTRAP](BOOTSTRAP.md).

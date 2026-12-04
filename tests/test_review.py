@@ -14,7 +14,6 @@ class ReviewTests(unittest.TestCase):
         self.addCleanup(setup.doCleanups)
         self.root = setup.target
         setup.cli("init", self.root)
-        (self.root / "evidence").mkdir()
         for name in ("first", "second"):
             (self.root / "evidence" / f"{name}.md").write_text("Fictional evidence\n")
         self.log = self.root / "memory/ACTIVITY.json"

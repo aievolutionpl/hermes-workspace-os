@@ -16,7 +16,16 @@ Load one skill for the current bottleneck. Names are also directory names in `.h
 | Daily or weekly summary / Raport dzienny lub tygodniowy | `workspace-report` | Outcome summary and next actions with evidence |
 | Repeated friction / Powtarzający się problem | `workspace-dreaming` | One learning proposal or no change |
 | A repeatable job might be automated / Kandydat na automat | `workspace-automation-plan` | Preview, permission/delivery plan and stop criteria |
+| Visual direction / Kierunek wizualny | `workspace-design` | Design spec and review checklist |
+| Campaign or offer / Kampania lub oferta | `workspace-marketing` | Message map, channel plan and success measures |
+| Vertical clips / Rolki | `workspace-reels` | Timed script, shot list, captions and export checks |
+| Facebook and Instagram ads / Reklamy Meta | `workspace-meta-ads` | Creative variants, measurement and launch checklist; no spend |
+| Search visibility / Widoczność w wyszukiwarkach | `workspace-seo` | Evidence-led findings and a prioritized backlog |
+| Working feature / Działająca funkcja | `workspace-build` | Small implementation and reproducible checks |
+| One useful extra / Jeden wartościowy dodatek | `workspace-step-beyond` | Reversible improvement after the main deliverable |
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.
 
-For extra skills, browse [Hermes Skills Hub](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills#skills-hub) and use the public repo’s upstream catalog. Inspect the exact files, prerequisites and permission needs before installing anything; avoid duplicating a workspace role unless you want the upstream variant.
+**Production routes / Ścieżki produkcyjne:** design → build → verify for a site; marketing → reels → verify for organic video; marketing → Meta Ads → evidence for an ad experiment; SEO → build → verify for a search fix. Step Beyond is optional and comes after the primary deliverable.
+
+For extra skills, browse the [pinned upstream catalog](SKILL_CATALOG.md). Inspect exact files, prerequisites and permissions before installing anything. Read [how to connect your agent](BOOTSTRAP.md) for a native or manual entry point.
