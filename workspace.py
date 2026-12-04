@@ -14,6 +14,7 @@ SKILLS = (
     "workspace-design", "workspace-marketing", "workspace-reels", "workspace-meta-ads",
     "workspace-seo", "workspace-build", "workspace-step-beyond",
     "workspace-codex-cli", "workspace-agent-cli", "workspace-continuity",
+    "workspace-skill-scout", "workspace-grill", "workspace-knowledge",
 )
 DIRECTORIES = ("projects", "output", "evidence", "reports", "learning", "local")
 FILES = (

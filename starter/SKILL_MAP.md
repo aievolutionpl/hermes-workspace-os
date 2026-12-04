@@ -26,6 +26,9 @@ Load one skill for the current bottleneck. Names are also directory names in `.h
 | Coding review / Przegląd kodu | `workspace-codex-cli` | Scoped Codex CLI run with independent checks |
 | Choose a worker / Wybór narzędzia | `workspace-agent-cli` | Bounded task for Claude Code, OpenCode or another CLI |
 | New session or agent / Nowa sesja lub agent | `workspace-continuity` | Clear owner, evidence and next action |
+| Missing a skill / Brakuje skilla | `workspace-skill-scout` | One vetted catalog skill, trialled on fictional data |
+| Risky plan / Ryzykowny plan | `workspace-grill` | Answered questions, tracked gaps, clear done state |
+| Scattered notes / Rozrzucone notatki | `workspace-knowledge` | Linked, sourced notes and an index |
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.
 

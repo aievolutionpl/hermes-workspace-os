@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="22 skills" src="https://img.shields.io/badge/skills-22-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="25 skills" src="https://img.shields.io/badge/skills-25-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code or plain chat" src="https://img.shields.io/badge/agents-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20chat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -20,7 +20,7 @@
   <a href="README.pl.md">🇵🇱 Po polsku</a> ·
   <a href="#-quick-start">⚡ Quick start</a> ·
   <a href="#-what-should-the-agent-read">🧭 Read order</a> ·
-  <a href="#-22-skills">🧰 Skills</a> ·
+  <a href="#-25-skills">🧰 Skills</a> ·
   <a href="SECURITY.md">🔒 Security</a>
 </p>
 
@@ -98,7 +98,11 @@ flowchart LR
 
 Daily and weekly reports read a local journal. **Dreaming** spots lessons repeated across different tasks and proposes one change — it never rewrites memory or skills by itself. Commands and demo data: [GUIDE](starter/GUIDE.md).
 
-## 🧰 22 skills
+## 🧰 25 skills
+
+<p align="center">
+  <img src="assets/skills-stack.png" alt="Skills, stacked: 25 built-in skills at the core, 50 linked upstream skills around them" width="80%">
+</p>
 
 Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](starter/SKILL_MAP.md).
 
@@ -108,13 +112,14 @@ Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](st
 | `workspace-build` | `workspace-reels` | `workspace-plan` | `workspace-agent-cli` |
 | `workspace-docs` | `workspace-meta-ads` | `workspace-research` | `workspace-continuity` |
 | `workspace-step-beyond` | `workspace-seo` | `workspace-verify` | `workspace-coordinate` |
-| | | `workspace-git-review` | `workspace-memory` |
-| | | `workspace-handoff` | `workspace-report` |
-| | | `workspace-automation-plan` | `workspace-dreaming` |
+| `workspace-knowledge` | `workspace-grill` | `workspace-git-review` | `workspace-memory` |
+|  |  | `workspace-handoff` | `workspace-report` |
+|  |  | `workspace-automation-plan` | `workspace-dreaming` |
+|  |  |  | `workspace-skill-scout` |
 
 **Ready-made routes:** design → build → verify (website) · marketing → reels → verify (organic video) · marketing → meta-ads → evidence (ad test) · seo → build → verify (search fix).
 
-Every skill is original, MIT-licensed and comes with a worked fictional example. Need more? The [pinned catalog](starter/SKILL_CATALOG.md) links upstream skills — Remotion, Hyperframes, Impeccable, marketing and SEO packs — at exact commits. Nothing installs automatically.
+Every skill is original, MIT-licensed and comes with a worked fictional example. Need more? The [pinned catalog](starter/SKILL_CATALOG.md) links **50 upstream skills** at exact commits — Remotion, Hyperframes, Impeccable, Superpowers, marketing and SEO packs, plus our own toolbox: Obsidian notes, Matt Pocock’s engineering set, Archify, browser control, Last 30 days and more. `workspace-skill-scout` vets one before you use it. Nothing installs automatically.
 
 ## 🧠 Memory that survives a new chat
 
