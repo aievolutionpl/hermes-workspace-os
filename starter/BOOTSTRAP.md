@@ -18,4 +18,4 @@ Nie wskazuj istniejącego projektu ani katalogu konfiguracji agenta. Instalator 
 
 ## 3. First task / Pierwsze zadanie
 
-Put a non-sensitive brief in `projects/<project-id>/brief.md`. Give one agent ownership of each shared record. Record the task in `TASKS.md`; save deliverables under `output/<task-id>/` and verification notes under `evidence/<task-id>/`. Update `ACTIVE_CONTEXT.md` once at handoff. For reports and Dreaming, see [the working guide](GUIDE.md). For specialist upstream tools, see the [pinned catalog](SKILL_CATALOG.md).
+Put a non-sensitive brief in `projects/<project-id>/brief.md`. Give one agent ownership of each shared record. Record the task in `TASKS.md`; save deliverables under `output/<task-id>/` and verification notes under `evidence/<task-id>/`. Update `ACTIVE_CONTEXT.md` once at handoff. For cross-session handoffs, see [Project memory](PROJECT_MEMORY.md). For reports and Dreaming, see [the working guide](GUIDE.md). For terminal-based reviews, pick `workspace-codex-cli` or `workspace-agent-cli` from the skill map. For specialist upstream tools, see the [pinned catalog](SKILL_CATALOG.md).

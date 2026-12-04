@@ -19,4 +19,6 @@ This directory is your project workspace. Hermes still runs from your own instal
 
 For your own work, use `projects/` and `output/`. Keep verification notes in `evidence/`, report drafts in `reports/`, and proposed improvements in `learning/`; create those directories as needed. These folders, the board, context and project memory are ignored by Git. Git ignore rules do not limit agent access. Keep credentials out of the workspace, and review files before sharing them.
 
+For session handoffs and durable notes, read [Project memory](PROJECT_MEMORY.md).
+
 Using another assistant or working in a chat window? / Inny agent albo sam czat? Start with [BOOTSTRAP](BOOTSTRAP.md).

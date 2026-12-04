@@ -71,3 +71,11 @@ To try an upstream skill manually, open its exact pinned file, review its licens
 ## [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
 
 - **[Impeccable](https://github.com/pbakaus/impeccable/blob/160d91b474822861cdc0613f3d5d65738c2d97ac/.agents/skills/impeccable/SKILL.md)** — Frontend design and review; may modify project code and needs companion files. Repository license: apache-2.0.
+
+## Agent CLI references / Narzędzia terminalowe
+
+These links are to tools, not skill bundles. The starter includes local playbooks `workspace-codex-cli` and `workspace-agent-cli` alongside these references.
+
+- [OpenAI Codex](https://github.com/openai/codex) — code review, implementation and CLI docs.
+- [Claude Code](https://github.com/anthropics/claude-code) — terminal-based coding workflow.
+- [OpenCode](https://github.com/anomalyco/opencode) — terminal agent with configurable model providers.

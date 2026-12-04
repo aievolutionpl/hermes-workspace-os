@@ -42,7 +42,7 @@ class StarterTests(unittest.TestCase):
                  if p.is_file() and ".git" not in p.relative_to(self.target).parts}
         self.assertEqual({line[2:] for line in preview.splitlines() if line.startswith("+ ")}, paths)
         self.assertEqual(paths, set(MANIFEST["FILES"]))
-        self.assertEqual(len(SKILLS), 19)
+        self.assertEqual(len(SKILLS), 22)
         for name in MANIFEST["DIRECTORIES"]:
             self.assertIn(f"directory: {name}/", preview)
             self.assertTrue((self.target / name).is_dir())

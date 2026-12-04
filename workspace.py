@@ -13,11 +13,12 @@ SKILLS = (
     "workspace-report", "workspace-dreaming", "workspace-coordinate", "workspace-automation-plan",
     "workspace-design", "workspace-marketing", "workspace-reels", "workspace-meta-ads",
     "workspace-seo", "workspace-build", "workspace-step-beyond",
+    "workspace-codex-cli", "workspace-agent-cli", "workspace-continuity",
 )
 DIRECTORIES = ("projects", "output", "evidence", "reports", "learning", "local")
 FILES = (
     ".gitignore", "START_HERE.md", "ACTIVE_CONTEXT.md", "TASKS.md",
-    "BOOTSTRAP.md", "SKILL_CATALOG.md",
+    "BOOTSTRAP.md", "SKILL_CATALOG.md", "PROJECT_MEMORY.md",
     "memory/FACTS.md", "templates/task.md", "templates/handoff.md", "templates/decision.md",
     "GUIDE.md", "SKILL_MAP.md", "memory/DECISIONS.md", "memory/ACTIVITY.json",
     "templates/activity.md", "templates/report.md", "templates/learning-proposal.md",

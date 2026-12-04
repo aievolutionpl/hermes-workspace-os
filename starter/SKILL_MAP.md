@@ -23,6 +23,9 @@ Load one skill for the current bottleneck. Names are also directory names in `.h
 | Search visibility / Widoczność w wyszukiwarkach | `workspace-seo` | Evidence-led findings and a prioritized backlog |
 | Working feature / Działająca funkcja | `workspace-build` | Small implementation and reproducible checks |
 | One useful extra / Jeden wartościowy dodatek | `workspace-step-beyond` | Reversible improvement after the main deliverable |
+| Coding review / Przegląd kodu | `workspace-codex-cli` | Scoped Codex CLI run with independent checks |
+| Choose a worker / Wybór narzędzia | `workspace-agent-cli` | Bounded task for Claude Code, OpenCode or another CLI |
+| New session or agent / Nowa sesja lub agent | `workspace-continuity` | Clear owner, evidence and next action |
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.
 
