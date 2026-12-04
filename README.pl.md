@@ -1,8 +1,14 @@
-# Hermes Workspace OS — szybki start
+![Hermes Workspace OS — gotowy katalog do pracy z Hermes Agent](assets/workspace-banner.png)
 
-Gotowy katalog do pracy z [Hermes Agent](https://github.com/NousResearch/hermes-agent): zadania, aktywny kontekst, pamięć projektowa, cztery skille i pierwsze ćwiczenie na fikcyjnych danych. [English README](README.md)
+# Hermes Workspace OS
 
-**Potrzebujesz:** [skonfigurowanego Hermesa](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) z własnym modelem, Gita i Pythona 3.10+. Na Windows użyj WSL. Sam instalator workspace’u nie potrzebuje klucza ani połączenia z modelem.
+**Przygotuj Hermesowi miejsce do pracy, do którego możesz wrócić następnego dnia.** Starter tworzy katalog projektu: tablicę zadań, notatkę do wznowienia, pamięć potwierdzonych faktów i cztery skille. Pierwsze ćwiczenie pokazuje, jak przejść od briefu do zapisanego i sprawdzonego wyniku.
+
+[English README](README.md) · [Audyt i plan](docs/audit-and-roadmap.md) · [Granice bezpieczeństwa](SECURITY.md)
+
+## Szybki start
+
+Potrzebujesz **Gita**, **Pythona 3.10+** i [Hermesa skonfigurowanego z własnym modelem](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart). Na Windows użyj WSL. Sam instalator workspace’u nie wymaga kluczy ani dodatkowych paczek Pythona.
 
 ```bash
 git clone https://github.com/aievolutionpl/hermes-workspace-os.git
@@ -11,12 +17,26 @@ python3 workspace.py init ../my-hermes-workspace
 cd ../my-hermes-workspace
 ```
 
-1. Otwórz `START_HERE.md`. Przejrzyj skille w `.hermes/skills/`. Jeżeli chcesz je włączyć, uruchom `hermes skills trust` w nowym katalogu. Cofniesz to przez `hermes skills untrust`. Bez włączania skilli możesz poprosić agenta o odczyt lokalnych plików `SKILL.md`.
-2. Uruchom `hermes` **w nowym katalogu**. Wklej prompt z `examples/community-garden/brief.md`. Poleć agentowi przygotowanie i sprawdzenie notatki przekazania zadania — bez wysyłania wiadomości i bez prawdziwych danych.
-3. Porównaj `output/garden-handoff.md` z przykładem i sprawdź status `DEMO-01` w `TASKS.md`. Potem użyj tej samej struktury do własnej pracy.
+Otwórz `START_HERE.md`. Jeśli chcesz włączyć skille projektowe, przejrzyj `.hermes/skills/` i wpisz `hermes skills trust` **w nowym katalogu**. Cofniesz zgodę poleceniem `hermes skills untrust`. Bez nadawania zaufania możesz poprosić agenta o odczyt lokalnych plików `SKILL.md`.
 
-`TASKS.md` to tablica zadań, `ACTIVE_CONTEXT.md` to punkt wznowienia pracy, a `memory/FACTS.md` to trwałe fakty o projekcie, nie globalna pamięć Hermesa. Te notatki i foldery robocze są domyślnie ignorowane przez Git. Opcjonalny `AGENTS.md` możesz napisać samodzielnie, jeśli chcesz, żeby Hermes automatycznie czytał Twoje reguły projektowe.
+## Pierwsze zadanie
 
-Chcesz zobaczyć listę plików przed instalacją? W sklonowanym repo dodaj `--dry-run` do `init`. `python3 workspace.py doctor ../my-hermes-workspace` sprawdza strukturę gotowego katalogu. Instalator nie nadpisuje istniejących katalogów ani nie zmienia profili, uprawnień, automatyzacji czy kluczy.
+Uruchom `hermes` w nowym katalogu i wklej prompt z [fikcyjnego briefu ogrodu](starter/examples/community-garden/brief.md). Agent ma zapisać `output/garden-handoff.md`, odnotować wynik w `TASKS.md` i nie wymyślać osoby ani terminu dla otwartego dyżuru. Porównaj wynik z [przykładową notatką](starter/examples/community-garden/expected-handoff.md). W tym ćwiczeniu niczego nie wysyłasz.
 
-[Audyt i plan](docs/audit-and-roadmap.md) · [Granice bezpieczeństwa](SECURITY.md)
+![Pierwsze zadanie: przeczytaj brief, zapisz notatkę, zweryfikuj otwarty dyżur i uzupełnij tablicę](assets/first-task-flow.png)
+
+## Gdzie co trafia
+
+![Mapa projektu: start, zadania i kontekst, pamięć projektu, skille, szablony i przykłady](assets/workspace-map.png)
+
+- `TASKS.md` — status zadań, dowody i następne kroki.
+- `ACTIVE_CONTEXT.md` — krótka notatka, od czego wznowić pracę.
+- `memory/FACTS.md` — potwierdzone fakty o projekcie, nie globalna pamięć Hermesa.
+- `.hermes/skills/` — przyjęcie zadania, weryfikacja, przekazanie pracy i higiena pamięci.
+- `templates/` i `examples/` — gotowe formularze i fikcyjne ćwiczenie.
+
+Instalator nie zmienia Twojego profilu, kluczy ani automatyzacji. Nie nadpisuje istniejących katalogów. Zapiski i wyniki pracy są domyślnie ignorowane przez Git; to zabezpieczenie przed przypadkowym dodaniem, a nie kontrola dostępu. Jeśli chcesz automatycznie ładować własne reguły, możesz samodzielnie utworzyć `AGENTS.md`.
+
+Z katalogu sklonowanego startera uruchom `python3 workspace.py doctor ../my-hermes-workspace`, aby sprawdzić strukturę. Dodaj `--dry-run` do `init`, aby najpierw zobaczyć plan instalacji.
+
+[Licencja MIT](LICENSE) · Projekt społeczności AI Evolution Polska, nie oficjalny produkt Nous Research.

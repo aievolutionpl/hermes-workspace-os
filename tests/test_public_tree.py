@@ -13,6 +13,7 @@ ROOT_FILES = {
     ".gitignore", "LICENSE", "README.md", "README.pl.md",
     "CONTRIBUTING.md", "SECURITY.md", "docs/audit-and-roadmap.md", "workspace.py",
     "tests/test_public_tree.py", "tests/test_workspace.py",
+    "assets/workspace-banner.png", "assets/workspace-map.png", "assets/first-task-flow.png",
 }
 
 

@@ -1,12 +1,14 @@
+![Hermes Workspace OS — a home for your work with Hermes Agent](assets/workspace-banner.png)
+
 # Hermes Workspace OS
 
-A ready-to-use project workspace for your first week with [Hermes Agent](https://github.com/NousResearch/hermes-agent). Create a fresh folder with a task board, a place for project facts, four starter skills, and a practice task you can finish without touching real data.
+**Give Hermes a project folder it can pick up again tomorrow.** Start with a task board, notes about where to resume, a place for confirmed project facts, and four project skills. The starter shows you how to go from a brief to a saved, checked result instead of leaving the work in a chat transcript.
 
-[Instrukcja po polsku](README.pl.md) · [Security boundaries](SECURITY.md) · [Audit and roadmap](docs/audit-and-roadmap.md)
+[Read in Polish](README.pl.md) · [Quick start](#quick-start) · [First task](#your-first-task) · [Security boundaries](SECURITY.md)
 
 ## Quick start
 
-**Before you begin:** install and configure [Hermes Agent](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) with your own model provider. Use a shell with Git and Python 3.10+. On Windows, use WSL for these instructions. The scaffold itself does not need a model, network access, Python packages or credentials.
+You need **Git**, **Python 3.10+**, and [Hermes Agent configured with your model provider](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart). On Windows, use WSL. The scaffold itself needs no provider credentials or extra Python packages.
 
 ```bash
 git clone https://github.com/aievolutionpl/hermes-workspace-os.git
@@ -15,34 +17,40 @@ python3 workspace.py init ../my-hermes-workspace
 cd ../my-hermes-workspace
 ```
 
-Open `START_HERE.md` and follow the fictional garden exercise. Start `hermes` **inside the new directory**. Project skills are optional: review `.hermes/skills/`, then use `hermes skills trust` if you want Hermes to load them. Revoke with `hermes skills untrust`. No trust is granted by the installer. On older Hermes builds without project skill discovery, ask the agent to read the local `SKILL.md` files explicitly or update Hermes.
+Open `START_HERE.md`. To enable the four project skills, review `.hermes/skills/` and run `hermes skills trust` **inside the generated workspace**. You can undo that with `hermes skills untrust`. Without trust, you can still ask Hermes to read the local `SKILL.md` files directly.
 
-From the cloned starter repo you can preview and inspect the workspace:
+## Your first task
+
+Launch `hermes` from the generated workspace. Paste the prompt in [the fictional garden brief](starter/examples/community-garden/brief.md). Hermes should save `output/garden-handoff.md`, record the outcome in `TASKS.md`, and leave the unfilled watering slot unresolved. Compare the result with [the reference handoff](starter/examples/community-garden/expected-handoff.md). No messages are part of this exercise.
+
+![Four steps: read the brief, write a handoff, verify the open slot, and update the task board](assets/first-task-flow.png)
+
+## What goes where
+
+![Map of the project: first-run guide, task board and current context, project facts, skills, templates and examples](assets/workspace-map.png)
+
+| Path in the new workspace | Use it for |
+| --- | --- |
+| `START_HERE.md` | First-run instructions and navigation |
+| `TASKS.md` | Task status, evidence and next actions |
+| `ACTIVE_CONTEXT.md` | What to resume now, without duplicating the task board |
+| `memory/FACTS.md` | Confirmed project facts, separate from Hermes profile memory |
+| `.hermes/skills/` | Intake, verification, session handoff and memory hygiene |
+| `templates/` and `examples/` | Reusable forms and the fictional practice task |
+| `projects/`, `output/`, `local/` | Working files and outputs; create these folders as needed |
+
+This starter does **not** install Hermes, grant project trust, copy profiles, or start gateways, jobs or integrations. Your working notes and outputs are ignored by Git by default. Treat ignore rules as accident prevention, not access control. To add automatic project instructions later, author your own `AGENTS.md`; see [Hermes context files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files).
+
+## Preview, inspect or contribute
+
+Run these commands from the **cloned starter repository**, not from the generated workspace:
 
 ```bash
 python3 workspace.py init ../another-workspace --dry-run
 python3 workspace.py doctor ../my-hermes-workspace
+python3 -m unittest discover -s tests -v
 ```
 
-`init` refuses an existing destination. It creates a local Git root for project skill discovery; it doesn't add a remote or make commits. `doctor` checks structure, not your account or model connection.
+`init` refuses any existing destination and initializes a local Git root without a remote or commits. `doctor` checks the generated structure, not your model or credentials. See the [contribution guide](CONTRIBUTING.md) and [audit and roadmap](docs/audit-and-roadmap.md).
 
-## What goes where
-
-| File or directory | Purpose |
-| --- | --- |
-| `START_HERE.md` | First-run instructions and a map of the workspace |
-| `TASKS.md` / `ACTIVE_CONTEXT.md` | Task board and a short pointer to what to resume |
-| `memory/FACTS.md` | Confirmed project facts; separate from Hermes profile memory |
-| `.hermes/skills/` | Intake, verification, handoff, and memory hygiene |
-| `templates/` / `examples/` | Blank templates and a complete fictional exercise |
-| `projects/`, `output/`, `local/` | Local working areas; create them when needed |
-
-The starter does **not** install an agent, clone an existing Hermes profile, or start a gateway, cron job, or MCP server. It copies only the listed public templates. Local task notes, project work and output are ignored by Git by default. Treat Git ignore rules as accident prevention, not a security boundary.
-
-Want automatic project instructions? After reviewing the starter, author your own `AGENTS.md` (or ignored `AGENTS.override.md` for personal notes). See [Hermes context file precedence](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files). No project instruction file is written for you.
-
-## Contribute
-
-Run `python3 -m unittest discover -s tests -v`. Keep examples fictional, templates free of private data and core workflows independent of specific providers. See the [contribution guide](CONTRIBUTING.md).
-
-[MIT license](LICENSE). Community project, not an official Nous Research product.
+[MIT license](LICENSE) · Community project by AI Evolution Polska; not an official Nous Research product.
