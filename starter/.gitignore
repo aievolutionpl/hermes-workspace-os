@@ -57,3 +57,6 @@ __pycache__/
 !/.hermes/skills/workspace-codex-cli/
 !/.hermes/skills/workspace-agent-cli/
 !/.hermes/skills/workspace-continuity/
+!/.hermes/skills/workspace-skill-scout/
+!/.hermes/skills/workspace-grill/
+!/.hermes/skills/workspace-knowledge/
