@@ -1,0 +1,26 @@
+# Audit and implementation plan
+
+## Baseline: `4dcf7d6`
+
+- **Useful foundation:** the original public guide separated durable memory, skills, task context and verification. Keep those concepts.
+- **P0 — installation mismatch:** `main` contained 23 tracked files, 19 guide modules and one `SKILL.md`. The README installed that one guide into a global skill directory. It created no workspace, task board, memory scaffolding, sample project or testable first-run path. No releases or CI were present.
+- **P0 — public/private boundary:** public docs included personal examples and references to local skill names. The replacement working tree uses only neutral examples and starter skills written for this repository. Git history is a separate surface; removing text from `main` cannot erase old commits, forks or commit author metadata. The existing public refs were scanned for recognizable credentials with Gitleaks: no findings. That is not a guarantee that no sensitive information has ever been included or copied elsewhere.
+- **P1 — no progressive onboarding:** the first-run instructions introduced a virtual team and scheduled jobs before a first verified use. A separate public branch (`af85ec7`) added generic workflow notes and a content check, but not a workspace installer. Its public handoff and validation ideas are incorporated without merging the branch.
+
+## Design choice
+
+- **Copy a guide to the profile:** little code, but leaves beginners assembling the actual workspace. Rejected.
+- **Create a separate project workspace (chosen):** `START_HERE.md` guides the user; a project owner can optionally author `AGENTS.md` for automatically loaded local conventions; task state has one board; active context is a short handoff; stable project facts have their own note; opt-in project skills stay in the Git checkout. This is a workspace, not a second Hermes installation or agent backup.
+- **Distribute a named profile:** useful for a separately maintained preset or team. [Native profile distributions](https://hermes-agent.nousresearch.com/docs/user-guide/profile-distributions) deliberately exclude user-owned workspace and memory, so a profile by itself would not deliver this repo's core result. Do not ship or change a profile in the first version.
+
+## Implementation and acceptance
+
+1. **Scaffold:** add `workspace.py` and `starter/`. `init TARGET --dry-run` must print the exact planned payload without writes. `init TARGET` creates a separate Git workspace from an explicit file list; reject existing targets, symlinks in the shipped source, and targets inside the source checkout or Hermes home. No imports from the user's installation, network calls, credential reads, package installs, profile edits or auto-trust.
+2. **First task:** start from a completely fictional project. The beginner reads instructions, creates a short handoff from local source notes, verifies it, and updates the canonical board. Keep four scoped skills: task intake, verification, session handoff and memory hygiene. Runtime memories, private work notes and outputs stay local and are ignored by Git.
+3. **Guardrails:** test initialization, repeat refusal, spaces in paths, preview, missing-file diagnostics, ignored local data, safe source selection and local links. Run a native Hermes skill-discovery smoke test in an isolated home; the activation decision remains with the user. Run the portable tests and a redacted credential scan before publishing. Add a read-only GitHub Actions workflow separately once maintainer workflow permissions are available.
+4. **Publish through review:** share as a PR first. Review GitHub checks before merge; tag a release only from the accepted commit. A future profile preset is optional; add one only if users need a reproducible persona/provider configuration. Keep gateways, cron jobs and remote integrations opt-in.
+
+## Patterns checked
+
+- [Official Hermes context files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [project skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills#project-local-skills) and [built-in memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory) define the native boundaries.
+- [Hermes Starter](https://github.com/agent-montes/hermes-starter) demonstrates separation between public templates and private operations. [Appie Kit](https://github.com/hshalab/appie-kit) shows the convenience of a bootstrap flow; this project favors a smaller curated starter instead of a large skill catalog. No third-party skill content is copied.

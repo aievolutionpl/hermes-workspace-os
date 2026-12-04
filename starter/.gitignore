@@ -1,0 +1,38 @@
+# Runtime and credentials: keep them outside the workspace in the first place.
+.env
+.env.*
+.envrc
+auth.json*
+config.yaml
+*.pem
+*.key
+*.sqlite*
+*.db*
+*.log
+sessions/
+memories/
+logs/
+backups/
+cache/
+
+# Local working state: not intended for public Git.
+/local/
+/projects/
+/output/
+/ACTIVE_CONTEXT.md
+/TASKS.md
+/memory/
+AGENTS.override.md
+__pycache__/
+.DS_Store
+
+# Only these four project skills are intended for Git.
+.hermes/
+!/.hermes/
+/.hermes/*
+!/.hermes/skills/
+/.hermes/skills/*
+!/.hermes/skills/workspace-intake/
+!/.hermes/skills/workspace-verify/
+!/.hermes/skills/workspace-handoff/
+!/.hermes/skills/workspace-memory/
