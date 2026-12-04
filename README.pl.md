@@ -2,7 +2,7 @@
 
 # Hermes Workspace OS
 
-**Przygotuj Hermesowi miejsce do pracy, do którego możesz wrócić następnego dnia.** Starter tworzy katalog projektu: tablicę zadań, notatkę do wznowienia, pamięć potwierdzonych faktów i cztery skille. Pierwsze ćwiczenie pokazuje, jak przejść od briefu do zapisanego i sprawdzonego wyniku.
+**Przygotuj Hermesowi miejsce do pracy, do którego możesz wrócić następnego dnia.** Dostajesz 12 skilli, tablicę zadań i osobne miejsca na fakty, decyzje oraz dowody. Raporty porządkują postęp, a Dreaming wskazuje powtarzające się problemy, które warto zamienić w lepsze procedury.
 
 [English README](README.md) · [Audyt i plan](docs/audit-and-roadmap.md) · [Granice bezpieczeństwa](SECURITY.md)
 
@@ -25,15 +25,22 @@ Uruchom `hermes` w nowym katalogu i wklej prompt z [fikcyjnego briefu ogrodu](st
 
 ![Pierwsze zadanie: przeczytaj brief, zapisz notatkę, zweryfikuj otwarty dyżur i uzupełnij tablicę](assets/first-task-flow.png)
 
+## Raporty i Dreaming
+
+[Przewodnik i ćwiczenie](starter/GUIDE.md) pokazują gotowy cykl. Raport dzienny lub tygodniowy czyta wpisy z lokalnego dziennika i pokazuje ostatni odnotowany stan zadania w danym okresie. Dreaming wskazuje wzorce poparte osobnymi zadaniami i dowodami, ale **nie zmienia pamięci ani skilli**. Najpierw możesz to sprawdzić na fikcyjnych danych, bez uruchamiania modelu.
+
+Potrzebujesz czegoś więcej? [Katalog zewnętrznych skilli](docs/skill-catalog.md) prowadzi do konkretnych wersji na GitHubie i opisuje wymagania. Starter niczego z niego nie instaluje automatycznie.
+
 ## Gdzie co trafia
 
 ![Mapa projektu: start, zadania i kontekst, pamięć projektu, skille, szablony i przykłady](assets/workspace-map.png)
 
 - `TASKS.md` — status zadań, dowody i następne kroki.
 - `ACTIVE_CONTEXT.md` — krótka notatka, od czego wznowić pracę.
-- `memory/FACTS.md` — potwierdzone fakty o projekcie, nie globalna pamięć Hermesa.
-- `.hermes/skills/` — przyjęcie zadania, weryfikacja, przekazanie pracy i higiena pamięci.
+- `memory/` — potwierdzone fakty, decyzje i opcjonalny dziennik pracy, niezależne od pamięci profilu.
+- `.hermes/skills/` — [12 procedur](starter/SKILL_MAP.md), od przyjęcia zadania i researchu po koordynację oraz Dreaming.
 - `templates/` i `examples/` — gotowe formularze i fikcyjne ćwiczenie.
+- `evidence/`, `reports/`, `learning/` — własne katalogi na dowody, raporty i propozycje usprawnień.
 
 Instalator nie zmienia Twojego profilu, kluczy ani automatyzacji. Nie nadpisuje istniejących katalogów. Zapiski i wyniki pracy są domyślnie ignorowane przez Git; to zabezpieczenie przed przypadkowym dodaniem, a nie kontrola dostępu. Jeśli chcesz automatycznie ładować własne reguły, możesz samodzielnie utworzyć `AGENTS.md`.
 

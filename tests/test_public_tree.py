@@ -11,8 +11,8 @@ MANIFEST = runpy.run_path(str(ROOT / "workspace.py"))
 FILES, SKILLS = MANIFEST["FILES"], MANIFEST["SKILLS"]
 ROOT_FILES = {
     ".gitignore", "LICENSE", "README.md", "README.pl.md",
-    "CONTRIBUTING.md", "SECURITY.md", "docs/audit-and-roadmap.md", "workspace.py",
-    "tests/test_public_tree.py", "tests/test_workspace.py",
+    "CONTRIBUTING.md", "SECURITY.md", "docs/audit-and-roadmap.md", "docs/skill-catalog.md", "workspace.py",
+    "tests/test_public_tree.py", "tests/test_workspace.py", "tests/test_review.py",
     "assets/workspace-banner.png", "assets/workspace-map.png", "assets/first-task-flow.png",
 }
 

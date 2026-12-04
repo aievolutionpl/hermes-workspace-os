@@ -2,7 +2,7 @@
 
 # Hermes Workspace OS
 
-**Give Hermes a project folder it can pick up again tomorrow.** Start with a task board, notes about where to resume, a place for confirmed project facts, and four project skills. The starter shows you how to go from a brief to a saved, checked result instead of leaving the work in a chat transcript.
+**Give Hermes a project folder it can pick up again tomorrow.** Start with 12 project skills, a task board, and separate homes for facts, decisions and evidence. Close work with daily and weekly reports, then use Dreaming to turn recurring issues into proposals you can review.
 
 [Read in Polish](README.pl.md) · [Quick start](#quick-start) · [First task](#your-first-task) · [Security boundaries](SECURITY.md)
 
@@ -17,13 +17,19 @@ python3 workspace.py init ../my-hermes-workspace
 cd ../my-hermes-workspace
 ```
 
-Open `START_HERE.md`. To enable the four project skills, review `.hermes/skills/` and run `hermes skills trust` **inside the generated workspace**. You can undo that with `hermes skills untrust`. Without trust, you can still ask Hermes to read the local `SKILL.md` files directly.
+Open `START_HERE.md`. For project skill discovery, review `.hermes/skills/` and run `hermes skills trust` **inside the generated workspace**. You can undo that with `hermes skills untrust`. Without trust, you can still ask Hermes to read a specific local `SKILL.md` directly.
 
 ## Your first task
 
 Launch `hermes` from the generated workspace. Paste the prompt in [the fictional garden brief](starter/examples/community-garden/brief.md). Hermes should save `output/garden-handoff.md`, record the outcome in `TASKS.md`, and leave the unfilled watering slot unresolved. Compare the result with [the reference handoff](starter/examples/community-garden/expected-handoff.md). No messages are part of this exercise.
 
 ![Four steps: read the brief, write a handoff, verify the open slot, and update the task board](assets/first-task-flow.png)
+
+## Reports and Dreaming
+
+See [the daily loop and demo commands](starter/GUIDE.md). The preview tool reads only an explicit project journal. Daily and weekly views summarize the latest recorded status within the selected dates. Dreaming flags repeated lesson keys backed by different tasks and evidence files; it never rewrites memory or skills. Try the fictional journal before adding real entries.
+
+Need a workflow beyond the starter? The [upstream skill catalog](docs/skill-catalog.md) links to pinned GitHub sources and explains what each skill needs. Nothing from the catalog is installed automatically.
 
 ## What goes where
 
@@ -34,10 +40,10 @@ Launch `hermes` from the generated workspace. Paste the prompt in [the fictional
 | `START_HERE.md` | First-run instructions and navigation |
 | `TASKS.md` | Task status, evidence and next actions |
 | `ACTIVE_CONTEXT.md` | What to resume now, without duplicating the task board |
-| `memory/FACTS.md` | Confirmed project facts, separate from Hermes profile memory |
-| `.hermes/skills/` | Intake, verification, session handoff and memory hygiene |
+| `memory/` | Confirmed facts, decisions and an opt-in activity journal, separate from profile memory |
+| `.hermes/skills/` | [12 project workflows](starter/SKILL_MAP.md), from intake and research to coordination and Dreaming |
 | `templates/` and `examples/` | Reusable forms and the fictional practice task |
-| `projects/`, `output/`, `local/` | Working files and outputs; create these folders as needed |
+| `evidence/`, `reports/`, `learning/` | Local verification notes, report drafts and proposals; create as needed |
 
 This starter does **not** install Hermes, grant project trust, copy profiles, or start gateways, jobs or integrations. Your working notes and outputs are ignored by Git by default. Treat ignore rules as accident prevention, not access control. To add automatic project instructions later, author your own `AGENTS.md`; see [Hermes context files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files).
 

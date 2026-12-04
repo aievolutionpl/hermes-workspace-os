@@ -7,16 +7,26 @@ import subprocess
 import sys
 
 SOURCE = Path(__file__).resolve().parent
-SKILLS = ("workspace-intake", "workspace-verify", "workspace-handoff", "workspace-memory")
+SKILLS = (
+    "workspace-intake", "workspace-verify", "workspace-handoff", "workspace-memory",
+    "workspace-plan", "workspace-research", "workspace-docs", "workspace-git-review",
+    "workspace-report", "workspace-dreaming", "workspace-coordinate", "workspace-automation-plan",
+)
 FILES = (
     ".gitignore", "START_HERE.md", "ACTIVE_CONTEXT.md", "TASKS.md",
     "memory/FACTS.md", "templates/task.md", "templates/handoff.md", "templates/decision.md",
+    "GUIDE.md", "SKILL_MAP.md", "memory/DECISIONS.md", "memory/ACTIVITY.json",
+    "templates/activity.md", "templates/report.md", "templates/learning-proposal.md",
+    "tools/review.py", "examples/review-loop/activity.json", "examples/review-loop/evidence-a.md",
+    "examples/review-loop/evidence-b.md", "examples/review-loop/evidence-c.md",
     "examples/community-garden/brief.md", "examples/community-garden/source-notes.md",
     "examples/community-garden/expected-handoff.md",
 ) + tuple(f".hermes/skills/{name}/{file}" for name in SKILLS
           for file in ("SKILL.md", "LICENSE", "references/example.md"))
 # These notes belong to the user and may be replaced or removed after onboarding.
-OPTIONAL_AFTER_INIT = {"ACTIVE_CONTEXT.md", "TASKS.md", "memory/FACTS.md"}
+OPTIONAL_AFTER_INIT = {
+    "ACTIVE_CONTEXT.md", "TASKS.md", "memory/FACTS.md", "memory/DECISIONS.md", "memory/ACTIVITY.json",
+}
 
 
 def git(*args):

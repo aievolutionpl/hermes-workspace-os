@@ -22,11 +22,14 @@ cache/
 /ACTIVE_CONTEXT.md
 /TASKS.md
 /memory/
+/evidence/
+/reports/
+/learning/
 AGENTS.override.md
 __pycache__/
 .DS_Store
 
-# Only these four project skills are intended for Git.
+# Only explicitly listed project skill bundles are intended for Git.
 .hermes/
 !/.hermes/
 /.hermes/*
@@ -36,3 +39,11 @@ __pycache__/
 !/.hermes/skills/workspace-verify/
 !/.hermes/skills/workspace-handoff/
 !/.hermes/skills/workspace-memory/
+!/.hermes/skills/workspace-plan/
+!/.hermes/skills/workspace-research/
+!/.hermes/skills/workspace-docs/
+!/.hermes/skills/workspace-git-review/
+!/.hermes/skills/workspace-report/
+!/.hermes/skills/workspace-dreaming/
+!/.hermes/skills/workspace-coordinate/
+!/.hermes/skills/workspace-automation-plan/

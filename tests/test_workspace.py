@@ -1,4 +1,5 @@
 import os
+import runpy
 import shutil
 import subprocess
 import sys
@@ -8,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / "workspace.py"
-SKILLS = {"workspace-intake", "workspace-verify", "workspace-handoff", "workspace-memory"}
+MANIFEST = runpy.run_path(str(CLI))
+SKILLS = set(MANIFEST["SKILLS"])
 
 
 class StarterTests(unittest.TestCase):
@@ -38,7 +40,8 @@ class StarterTests(unittest.TestCase):
         paths = {p.relative_to(self.target).as_posix() for p in self.target.rglob("*")
                  if p.is_file() and ".git" not in p.relative_to(self.target).parts}
         self.assertEqual({line[2:] for line in preview.splitlines() if line.startswith("+ ")}, paths)
-        self.assertEqual(len(paths), 23)
+        self.assertEqual(paths, set(MANIFEST["FILES"]))
+        self.assertEqual(len(SKILLS), 12)
         self.assertEqual({p.parent.name for p in self.target.glob(".hermes/skills/*/SKILL.md")}, SKILLS)
         self.assertEqual(self.git("rev-parse", "--show-toplevel").strip(), str(self.target))
         self.assertEqual(self.git("remote"), "")
@@ -61,6 +64,7 @@ class StarterTests(unittest.TestCase):
     def test_local_data_is_ignored(self):
         self.cli("init", self.target)
         names = ["local/private.md", "projects/personal.md", "output/report.md", "memory/FACTS.md",
+                 "evidence/check.md", "reports/week.md", "learning/proposal.md", "memory/ACTIVITY.json",
                  "TASKS.md", "ACTIVE_CONTEXT.md", ".env", "nested/auth.json", "AGENTS.override.md",
                  ".hermes/skills/private/SKILL.md", "nested/.hermes/config.yaml"]
         for name in names:
