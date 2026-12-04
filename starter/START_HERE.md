@@ -10,6 +10,17 @@ This directory is your project workspace. Hermes still runs from your own instal
 | Pick a workflow | [Skill map / Mapa skilli](SKILL_MAP.md) |
 | Run a daily report, weekly report or Dreaming preview | [Guide / Przewodnik](GUIDE.md) |
 
+## Read only what you need / Czytaj tylko to, co potrzebne
+
+```text
+New session?            → ACTIVE_CONTEXT.md → TASKS.md
+Need a confirmed fact?  → memory/FACTS.md
+Why was it decided?     → memory/DECISIONS.md
+Is it really done?      → evidence/<task-id>/
+Starting real work?     → SKILL_MAP.md (one skill)
+Finishing?              → TASKS.md once → stable facts → one next action
+```
+
 ## Your first session
 
 1. Use the skill map to find what you need. Nothing is trusted automatically. To opt in to project-wide discovery, review the bundles under `.hermes/skills/` first, then run `hermes skills trust` **from this directory**. `hermes skills untrust` revokes that trust.

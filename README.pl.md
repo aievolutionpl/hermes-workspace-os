@@ -1,63 +1,159 @@
-![Agent Workspace — gotowy katalog do pracy z Hermes Agent](assets/workspace-banner.png)
+<p align="center">
+  <img src="assets/workspace-banner.png" alt="Agent Workspace — nowy czat, ten sam projekt" width="100%">
+</p>
 
-# Agent Workspace
+<h1 align="center">Agent Workspace</h1>
 
-**Gotowy workspace dla agentów AI, z natywną obsługą Hermesa.** Dostajesz 22 skille, tablicę zadań i osobne miejsca na fakty, decyzje oraz dowody. Raporty porządkują postęp, a Dreaming wskazuje powtarzające się problemy, które warto zamienić w lepsze procedury.
+<p align="center">
+  <b>Nowy czat. Ten sam projekt.</b><br>
+  Folder, który agent AI podejmie jutro — z briefem, ostatnią decyzją i następnym krokiem.
+</p>
 
-[English README](README.md) · [Audyt i plan](docs/audit-and-roadmap.md) · [Granice bezpieczeństwa](SECURITY.md)
+<p align="center">
+  <img alt="22 skille" src="https://img.shields.io/badge/skille-22-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="Hermes, Codex, Claude Code albo czat" src="https://img.shields.io/badge/agenci-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20czat-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="Zero zależności" src="https://img.shields.io/badge/zależności-zero-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-c6f432?style=flat-square&labelColor=0f3b46">
+</p>
 
-## Szybki start
+<p align="center">
+  <a href="README.md">🇬🇧 English</a> ·
+  <a href="#-szybki-start">⚡ Szybki start</a> ·
+  <a href="#-co-agent-ma-przeczytać">🧭 Kolejność czytania</a> ·
+  <a href="#-22-skille">🧰 Skille</a> ·
+  <a href="SECURITY.md">🔒 Bezpieczeństwo</a>
+</p>
 
-Potrzebujesz **Pythona 3.10+**. **Git** jest potrzebny do sklonowania repozytorium i natywnego wykrywania skilli przez Hermesa. Do zwykłego folderu pobierz ZIP i użyj `--no-git`. Instalator nie wymaga klucza ani dodatkowych paczek Pythona. [Konfiguracja Hermesa](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) jest osobna.
+---
+
+## 🤔 Po co
+
+Każdy nowy czat zapomina. Tłumaczysz brief od nowa, agent znów pyta, co ustalono, a wczorajsze dowody giną w historii rozmowy.
+
+Agent Workspace to struktura, na której codziennie pracujemy z [Hermesem](https://hermes-agent.nousresearch.com/), przerobiona na publiczny starter. **Jedna zasada: każda informacja ma dokładnie jedno miejsce.** Nowy agent czyta krótki punkt wejścia, otwiera wskazane zadanie i pracuje dalej.
+
+<p align="center">
+  <img src="assets/workspace-anatomy.png" alt="Anatomia workspace’u agenta: pamięć, skille, projekty, dowody, raporty i procedury wokół jednego agenta" width="88%">
+</p>
+
+## ⚡ Szybki start
 
 ```bash
 git clone https://github.com/aievolutionpl/agent-workspace.git
 cd agent-workspace
-python3 workspace.py init ../my-agent-workspace
-cd ../my-agent-workspace
+python3 workspace.py init ../my-agent-workspace     # --no-git = zwykły folder
+python3 workspace.py doctor ../my-agent-workspace
 ```
 
-Otwórz `START_HERE.md`. Jeśli chcesz włączyć skille projektowe, przejrzyj `.hermes/skills/` i wpisz `hermes skills trust` **w nowym katalogu**. Cofniesz zgodę poleceniem `hermes skills untrust`. Bez nadawania zaufania możesz poprosić agenta o odczyt lokalnych plików `SKILL.md`.
+**Wymagania:** Python 3.10+. Git tylko do klonowania i natywnego wykrywania skilli w Hermesie. Bez kluczy API, bez paczek, bez połączeń sieciowych podczas instalacji.
 
-## Podłącz agenta
+Otwórz `START_HERE.md` w nowym folderze i podłącz agenta:
 
-- **Hermes:** opcjonalne natywne wykrywanie skilli w utworzonym projekcie Git.
-- **Codex, Claude Code, Cursor i inni agenci z dostępem do plików:** otwórz nowy folder i wklej prompt z [BOOTSTRAP](starter/BOOTSTRAP.md). Agent czyta wskazane instrukcje Markdown.
-- **Sam czat:** z repo uruchom `python3 workspace.py bootstrap --skill workspace-reels`. Wklej wynik i brief, a pliki zapisz samodzielnie.
+| Twój agent | Jak się podłącza |
+| --- | --- |
+| 🪽 **Hermes** | Przejrzyj `.hermes/skills/`, potem `hermes skills trust` w nowym katalogu (`hermes skills untrust` cofa zgodę). |
+| 🛠️ **Codex · Claude Code · Cursor · OpenCode** | Otwórz folder i wklej prompt z [BOOTSTRAP](starter/BOOTSTRAP.md). |
+| 💬 **Sam czat** | `python3 workspace.py bootstrap --skill workspace-reels` → wklej wynik razem z briefem. Pliki zapisujesz sam. |
 
-Użyj `--no-git` z `init` i `doctor`, jeśli chcesz sam folder bez Git. Instalator tworzy `projects/`, `output/`, `evidence/`, `reports/`, `learning/` i `local/`. Natywne narzędzia i uprawnienia zależą od agenta.
+## 🧭 Co agent ma przeczytać?
 
-## Pamięć, która działa po zmianie czatu
+Prosto z naszego vaulta: **nie czytaj wszystkiego — odpowiedz na pytanie i otwórz tylko to, czego wymaga.** To samo drzewo jest w `START_HERE.md` każdego workspace’u.
 
-[Przewodnik pamięci](starter/PROJECT_MEMORY.md) pokazuje, gdzie zapisać następny krok, fakty, decyzje i dowody. Nowy agent odczytuje wskazane pliki zamiast prosić o całą historię. Do przekazania pracy służy `workspace-continuity`; do zadań w terminalu — `workspace-codex-cli` i `workspace-agent-cli`.
+```text
+Nowa sesja?
+  → ACTIVE_CONTEXT.md        co się dzieje teraz + jeden następny krok
+  → TASKS.md                 status, właściciel, link do dowodu
 
-## Pierwsze zadanie
+Potrzebny potwierdzony fakt?
+  → memory/FACTS.md          źródło, data, zakres
 
-Uruchom `hermes` w nowym katalogu i wklej prompt z [fikcyjnego briefu ogrodu](starter/examples/community-garden/brief.md). Agent ma zapisać `output/garden-handoff.md`, odnotować wynik w `TASKS.md` i nie wymyślać osoby ani terminu dla otwartego dyżuru. Porównaj wynik z [przykładową notatką](starter/examples/community-garden/expected-handoff.md). W tym ćwiczeniu niczego nie wysyłasz.
+Dlaczego tak zdecydowano?
+  → memory/DECISIONS.md      kto, dlaczego, alternatywy, kiedy wrócić
 
-![Cykl pracy: brief, wykonanie, weryfikacja, przekazanie i przegląd](assets/first-task-flow.png)
+Czy to naprawdę gotowe?
+  → evidence/<task-id>/      prawdziwa kontrola, nie jej streszczenie
 
-## Raporty i Dreaming
+Zaczynasz pracę?
+  → SKILL_MAP.md             JEDEN skill na obecne wąskie gardło
 
-[Przewodnik i ćwiczenie](starter/GUIDE.md) pokazują gotowy cykl. Raport dzienny lub tygodniowy czyta wpisy z lokalnego dziennika i pokazuje ostatni odnotowany stan zadania w danym okresie. Dreaming wskazuje wzorce poparte osobnymi zadaniami i dowodami, ale **nie zmienia pamięci ani skilli**. Najpierw możesz to sprawdzić na fikcyjnych danych, bez uruchamiania modelu.
+Kończysz?
+  → raz zaktualizuj TASKS.md → utrwal fakty → zostaw jeden następny krok
+```
 
-Potrzebujesz czegoś więcej? [Katalog zewnętrznych skilli](starter/SKILL_CATALOG.md) prowadzi do konkretnych wersji na GitHubie i opisuje wymagania. Starter niczego z niego nie instaluje automatycznie.
+## 🔁 Cykl pracy
 
-## Gdzie co trafia
+```mermaid
+flowchart LR
+  A[📥 Brief] --> B[🔨 Wykonanie]
+  B --> C[✅ Weryfikacja]
+  C --> D[🤝 Przekazanie]
+  D --> E[📊 Przegląd]
+  E -. Dreaming proponuje .-> F[💡 Lepszy skill]
+  F -. Ty zatwierdzasz .-> B
+```
 
-![Pamięć projektu: kontekst, zadania, fakty, decyzje i dowody](assets/workspace-map.png)
+<p align="center">
+  <img src="assets/first-task-flow.png" alt="Od briefu do lepszej pracy: brief, wykonanie, weryfikacja, przekazanie, przegląd" width="70%">
+</p>
 
-- `TASKS.md` — status zadań, dowody i następne kroki.
-- `ACTIVE_CONTEXT.md` — krótka notatka, od czego wznowić pracę.
-- `memory/` — potwierdzone fakty, decyzje i opcjonalny dziennik pracy, niezależne od pamięci profilu.
-- `.hermes/skills/` — [22 procedury](starter/SKILL_MAP.md): design, marketing, rolki, Meta Ads, SEO, budowanie, Step Beyond i praca projektowa.
-- `templates/` i `examples/` — gotowe formularze i fikcyjne ćwiczenie.
-- `evidence/`, `reports/`, `learning/` — własne katalogi na dowody, raporty i propozycje usprawnień.
+Raporty dzienne i tygodniowe czytają lokalny dziennik. **Dreaming** wyłapuje lekcje powtarzające się w różnych zadaniach i proponuje jedną zmianę — nigdy sam nie zmienia pamięci ani skilli. Polecenia i dane demo: [GUIDE](starter/GUIDE.md).
 
-Instalator nie zmienia Twojego profilu, kluczy ani automatyzacji. Nie nadpisuje istniejących katalogów. Zapiski i wyniki pracy są domyślnie ignorowane przez Git; to zabezpieczenie przed przypadkowym dodaniem, a nie kontrola dostępu. Jeśli chcesz automatycznie ładować własne reguły, możesz samodzielnie utworzyć `AGENTS.md`.
+## 🧰 22 skille
 
-Z katalogu sklonowanego startera uruchom `python3 workspace.py doctor ../my-agent-workspace`, aby sprawdzić strukturę. Dodaj `--dry-run` do `init`, aby najpierw zobaczyć plan instalacji.
+Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_MAP](starter/SKILL_MAP.md).
 
-[Licencja MIT](LICENSE) · Projekt społeczności AI Evolution Polska, nie oficjalny produkt Nous Research.
+| 🎨 Tworzenie | 📣 Wzrost | 🧱 Prowadzenie projektu | 🤖 Agenci i nauka |
+| --- | --- | --- | --- |
+| `workspace-design` | `workspace-marketing` | `workspace-intake` | `workspace-codex-cli` |
+| `workspace-build` | `workspace-reels` | `workspace-plan` | `workspace-agent-cli` |
+| `workspace-docs` | `workspace-meta-ads` | `workspace-research` | `workspace-continuity` |
+| `workspace-step-beyond` | `workspace-seo` | `workspace-verify` | `workspace-coordinate` |
+| | | `workspace-git-review` | `workspace-memory` |
+| | | `workspace-handoff` | `workspace-report` |
+| | | `workspace-automation-plan` | `workspace-dreaming` |
 
-> **Nowy czat nie powinien oznaczać zaczynania od zera.** Wypróbuj na jednym projekcie. Jeśli oszczędzi Ci kolejnego tłumaczenia tego samego — daj ⭐ i podeślij komuś, kto buduje z agentami.
+**Gotowe ścieżki:** design → build → verify (strona) · marketing → reels → verify (rolki) · marketing → meta-ads → evidence (test reklamy) · seo → build → verify (poprawka SEO).
+
+Każdy skill jest autorski, na licencji MIT i ma fikcyjny przykład. Potrzebujesz więcej? [Przypięty katalog](starter/SKILL_CATALOG.md) linkuje zewnętrzne skille — Remotion, Hyperframes, Impeccable, paczki marketingowe i SEO — w konkretnych wersjach. Nic nie instaluje się samo.
+
+## 🧠 Pamięć, która przetrwa nowy czat
+
+<p align="center">
+  <img src="assets/workspace-map.png" alt="Co agent zachowuje: kontekst, zadania, fakty, decyzje, dowody" width="70%">
+</p>
+
+| Miejsce | Trzyma | Nigdy nie trzyma |
+| --- | --- | --- |
+| `ACTIVE_CONTEXT.md` | Bieżący cel, blokadę, następny krok | Całej tablicy zadań |
+| `TASKS.md` | ID, właściciela, status, link do dowodu | Domysłów oznaczonych jako gotowe |
+| `memory/FACTS.md` | Potwierdzone fakty ze źródłem | Chwilowych obserwacji |
+| `memory/DECISIONS.md` | Kto, dlaczego, kiedy wrócić | Wniosków bez decydenta |
+| `evidence/<task-id>/` | Prawdziwą kontrolę i jej wynik | Sekretów i eksportów kont |
+| `learning/` | Propozycje do Twojej oceny | Zmian wprowadzanych automatycznie |
+
+Przewodnik: [PROJECT_MEMORY](starter/PROJECT_MEMORY.md). Pamięć projektu jest oddzielna od pamięci profilu agenta.
+
+## 🎯 Sprawdź w dwie minuty
+
+Uruchom agenta w nowym katalogu i wklej prompt z [fikcyjnego briefu ogrodu](starter/examples/community-garden/brief.md). Dobry przebieg zapisze `output/garden-handoff.md`, zaktualizuje `TASKS.md` i **zostawi otwarty dyżur podlewania** zamiast wymyślać wolontariusza. Porównaj z [przykładową notatką](starter/examples/community-garden/expected-handoff.md).
+
+## 🔒 Czego nigdy nie robi
+
+Nie kopiuje profilu ani kluczy, nie instaluje zależności ani zewnętrznych skilli. Żadnych cronów, gatewayów, publikacji, wydatków reklamowych ani dostępu do kont. Notatki i wyniki są domyślnie ignorowane przez Git — to ochrona przed przypadkiem, nie kontrola dostępu. Chcesz automatycznie ładowanych reguł? Napisz własny `AGENTS.md`. Więcej w [SECURITY](SECURITY.md).
+
+## 🧪 Współtworzenie
+
+```bash
+python3 workspace.py init ../preview --dry-run
+python3 -m unittest discover -s tests -v
+```
+
+`init` nie nadpisuje istniejących folderów; `doctor` sprawdza strukturę, nie model. Zobacz [zasady współpracy](CONTRIBUTING.md) i [plan rozwoju](docs/audit-and-roadmap.md).
+
+---
+
+<p align="center">
+  <b>Twój agent nie powinien co rano zaczynać od zera.</b><br>
+  Jeśli oszczędziło Ci to choć jedno tłumaczenie od nowa — daj ⭐ i podeślij komuś, kto buduje z agentami.<br><br>
+  <sub>Tworzone otwarcie przez <a href="https://www.aievolutionpolska.pl/">AI Evolution Polska</a> · <a href="LICENSE">MIT</a> · Niezależny projekt społeczności, niepowiązany z Nous Research</sub>
+</p>
