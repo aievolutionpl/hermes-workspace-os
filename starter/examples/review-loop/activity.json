@@ -1,0 +1,6 @@
+[
+  {"date":"2030-04-02","task":"GARDEN-1","state":"blocked","summary":"Weekend owner not confirmed.","evidence":"examples/review-loop/evidence-a.md","lesson":"verify-owner"},
+  {"date":"2030-04-04","task":"GARDEN-1","state":"done","summary":"Owner confirmed and handoff saved.","evidence":"examples/review-loop/evidence-a.md","lesson":"verify-owner"},
+  {"date":"2030-04-07","task":"LIBRARY-1","state":"blocked","summary":"Room host not confirmed.","evidence":"examples/review-loop/evidence-b.md","lesson":"verify-owner"},
+  {"date":"2030-04-07","task":"GARDEN-2","state":"in-progress","summary":"Sign draft ready for a contrast check.","evidence":"examples/review-loop/evidence-c.md","lesson":"check-contrast"}
+]
