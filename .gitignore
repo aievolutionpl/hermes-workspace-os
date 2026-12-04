@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+auth.json*
+*.pem
+*.key
+*.sqlite*
+*.db*
+*.log
+/local/
+/private/
+/output/
+/.hermes/

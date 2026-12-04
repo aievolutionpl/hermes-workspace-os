@@ -1,135 +1,48 @@
-<div align="center">
+# Hermes Workspace OS
 
-![Hermes Workspace OS](assets/hero.png)
+A ready-to-use project workspace for your first week with [Hermes Agent](https://github.com/NousResearch/hermes-agent). Create a fresh folder with a task board, a place for project facts, four starter skills, and a practice task you can finish without touching real data.
 
-# Hermes Workspace OS 🧠
+[Instrukcja po polsku](README.pl.md) · [Security boundaries](SECURITY.md) · [Audit and roadmap](docs/audit-and-roadmap.md)
 
-**Kompletny system operacyjny dla workspace agenta Hermes.**
+## Quick start
 
-Vault · Pamięć · Skills · Cron · Weryfikacja · Koszty · Bezpieczeństwo · Anti-slop
-
-[![Modules](https://img.shields.io/badge/modules-19-00E7FF)](#zawartość)
-[![License](https://img.shields.io/badge/license-MIT-7CFF1E)](LICENSE)
-[![Agent](https://img.shields.io/badge/built%20for-Hermes%20Agent-cyan)](https://github.com/NousResearch/hermes-agent)
-
-*Zbudowane z ~1 roku realnej codziennej pracy: 11 marek, crony produkcyjne, media pipeline, outreach.*
-
-## Nie instalujesz agenta. Zatrudniasz drużynę.
-
-Kluczowy moduł — [18-virtual-team](skills/hermes-workspace-os/modules/18-virtual-team.md):
-**7 wirtualnych pracowników** z pakietami skilli, cronami i delivery targetami:
-
-| Pracownik | Robi |
-|---|---|
-| **Chief of Staff** | daily brief, priorytety, koordynacja |
-| **Researcher** | konkurencja, trendy, monitoring (monitor-gated) |
-| **Content Creator** | posty, carousele, reele → QA → approve |
-| **Media Producer** | wideo, voice, montaż |
-| **Growth / Ads** | kampanie wg frameworka psychologicznego (mod. 17) |
-| **Sales / SDR** | leady → weryfikacja → outreach → funnel digest |
-| **Ops / Infra** | audyt infrastruktury, backup, failbook |
-
-Handoff przez wspólny vault, izolowane memory per pracownik, QA gate przed każdym
-handoffem, eskalacja do człowieka przy publikacji/wydatkach. Do tego
-[Step Beyond (mod. 16)](skills/hermes-workspace-os/modules/16-step-beyond.md) —
-każdy pracownik dokonuje myśli: *L1 Polish zawsze, L2 Extend max 3, L3 Anticipate max 1.*
-
-</div>
-
----
-
-## Dlaczego to istnieje
-
-Hermes nie zawodzi na możliwościach — zawodzi na **nawykach setupu**. Typowy miesiąc
-pierwszy: agent duplikuje pracę, halucynuje fakty, spala budżet na cronach bez limitu,
-"zapomina" ustalenia. Ten skill to antydot: 15 modułów z zasadami, recipe'ami,
-failbookiem i quality gate'em — wszystko przetestowane w boju, nie teoretyczne.
-
-## Trzy żelazne zasady
-
-1. **Jedno miejsce na prawdę** — bez kanonicznego źródła agent duplikuje i halucynuje.
-2. **Verified > fast** — żadne "it works" bez realnego testu. Wynik z tool outputu, nie z wyobraźni.
-3. **Korekta → reguła** — nigdy nie poprawiaj tego samego dwa razy; zapisuj jako skill/memory.
-
-**Sekwencja wdrożenia:** memory first → persona second → interfaces last.
-Testuj tool calls, nie chat. Limituj wszystko, co działa unattended.
-
-## Instalacja
+**Before you begin:** install and configure [Hermes Agent](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart) with your own model provider. Use a shell with Git and Python 3.10+. On Windows, use WSL for these instructions. The scaffold itself does not need a model, network access, Python packages or credentials.
 
 ```bash
 git clone https://github.com/aievolutionpl/hermes-workspace-os.git
-cp -r hermes-workspace-os/skills/hermes-workspace-os ~/.hermes/skills/
+cd hermes-workspace-os
+python3 workspace.py init ../my-hermes-workspace
+cd ../my-hermes-workspace
 ```
 
-Agent wykryje skill `hermes-workspace-os` automatycznie — wywołaj go przy stawianiu
-nowego workspace lub onboardingu: `skill_view("hermes-workspace-os")`.
-Można też dodać repo jako custom tap (`hermes skills`).
+Open `START_HERE.md` and follow the fictional garden exercise. Start `hermes` **inside the new directory**. Project skills are optional: review `.hermes/skills/`, then use `hermes skills trust` if you want Hermes to load them. Revoke with `hermes skills untrust`. No trust is granted by the installer. On older Hermes builds without project skill discovery, ask the agent to read the local `SKILL.md` files explicitly or update Hermes.
 
-## Zawartość
+From the cloned starter repo you can preview and inspect the workspace:
 
-### Fundament (moduły 01–08)
-| Moduł | Temat |
-|-------|-------|
-| [01-vault](skills/hermes-workspace-os/modules/01-vault.md) | Struktura vaultu i warstwy pamięci (L0–L4) |
-| [02-memory](skills/hermes-workspace-os/modules/02-memory.md) | Co zapamiętywać — high-signal memory, deklaracje nie rozkazy |
-| [03-skills](skills/hermes-workspace-os/modules/03-skills.md) | Proceduralna pamięć — kiedy i jak pisać skills |
-| [04-cron](skills/hermes-workspace-os/modules/04-cron.md) | Rutyny zaplanowane — 6 pułapek produkcyjnych |
-| [05-verification](skills/hermes-workspace-os/modules/05-verification.md) | Normy weryfikacji per typ pracy (E2E, read-back, QA wizyjne) |
-| [06-costs](skills/hermes-workspace-os/modules/06-costs.md) | Routowanie modeli, fallback, redukcja kosztów |
-| [07-parallel](skills/hermes-workspace-os/modules/07-parallel.md) | Delegacja i subagenci |
-| [08-hygiene](skills/hermes-workspace-os/modules/08-hygiene.md) | Naming, foldery, archiwizacja |
+```bash
+python3 workspace.py init ../another-workspace --dry-run
+python3 workspace.py doctor ../my-hermes-workspace
+```
 
-### Zaawansowane (moduły 09–15)
-| Moduł | Temat |
-|-------|-------|
-| [09-context-files](skills/hermes-workspace-os/modules/09-context-files.md) | AGENTS.md, SOUL.md, warstwy kontekstu |
-| [10-security](skills/hermes-workspace-os/modules/10-security.md) | Sekwencja wdrożenia, profile, approvals, Docker |
-| [11-smart-workflow](skills/hermes-workspace-os/modules/11-smart-workflow.md) | Prompt cache, sesje, cron caps, audyty cykliczne |
-| [12-recipes](skills/hermes-workspace-os/modules/12-recipes.md) | 10 recipes — połączenia workflow, które się kumulują |
-| [13-skill-combos](skills/hermes-workspace-os/modules/13-skill-combos.md) | Pakiety skilli jako wirtualni pracownicy |
-| [14-failbook](skills/hermes-workspace-os/modules/14-failbook.md) | Znane failury + fixy (cron, mail, memory, media, git) |
-| [15-anti-slop](skills/hermes-workspace-os/modules/15-anti-slop.md) | Quality gate — tekst, obrazki, UI |
+`init` refuses an existing destination. It creates a local Git root for project skill discovery; it doesn't add a remote or make commits. `doctor` checks structure, not your account or model connection.
 
-### Jako zespół (moduły 16–19)
-| Moduł | Temat |
-|-------|-------|
-| [16-step-beyond](skills/hermes-workspace-os/modules/16-step-beyond.md) | **Step Beyond** — agent jako przedłużenie myśli: L1 Polish / L2 Extend / L3 Anticipate, pipeline RECALL→LEARN, sufit 5/3/1 |
-| [17-marketing-psychology](skills/hermes-workspace-os/modules/17-marketing-psychology.md) | **Marketing psychology** — creative = 80% wyniku, 6 aniołów (emocje), anatomia reklamy, lejek 60/20/10, blended CAC/MER |
-| [18-virtual-team](skills/hermes-workspace-os/modules/18-virtual-team.md) | **Virtual team** — org chart 7 pracowników (Chief of Staff, Researcher, Content Creator, Media Producer, Growth, Sales, Ops), rekrutacja, tygodniowy rytm |
-| [19-design-taste](skills/hermes-workspace-os/modules/19-design-taste.md) | **Design & taste** — anti-AI-look: kontekst nie próżnia, referencje > prompt, ekosystem strony |
+## What goes where
 
-## Recipes — na szybko
+| File or directory | Purpose |
+| --- | --- |
+| `START_HERE.md` | First-run instructions and a map of the workspace |
+| `TASKS.md` / `ACTIVE_CONTEXT.md` | Task board and a short pointer to what to resume |
+| `memory/FACTS.md` | Confirmed project facts; separate from Hermes profile memory |
+| `.hermes/skills/` | Intake, verification, handoff, and memory hygiene |
+| `templates/` / `examples/` | Blank templates and a complete fictional exercise |
+| `projects/`, `output/`, `local/` | Local working areas; create them when needed |
 
-| Recipe | Co robi |
-|--------|---------|
-| **R1** Gather cheap, reason expensive | `execute_code` zbiera → subagent analizuje z clean context |
-| **R2** Monitor-gated cron + continuity | Agent budzi się TYLKO przy zmianie; dedupe vs poprzedni przebieg |
-| **R3** Korekta → skill → repo | Poprawka jednorazowa staje się permanentna i przenośna |
-| **R4** Session search → vault | Historyczne szczegóły awansują na trwałe fakty |
-| **R5** Subagent review | Fresh-context recenzent łapie to, co autor przyzwyyczaił |
-| **R6** Cron → draft → approve → publish | Crony nigdy nie publikują bez review stepu |
-| **R7** Asset pipeline z QA | Generacja → QA wizyjne → regeneracja → folder brandu |
-| **R8** Weekly ops audit | Infrastruktura audytuje samą siebie |
-| **R9** Profile per rola | Izolowane memory = brak biasów między działami |
-| **R10** Interrupt-and-redirect | Cel + granice zamiast mikro-zarządzania krok po kroku |
+The starter does **not** install an agent, clone an existing Hermes profile, or start a gateway, cron job, or MCP server. It copies only the listed public templates. Local task notes, project work and output are ignored by Git by default. Treat Git ignore rules as accident prevention, not a security boundary.
 
-## Quick start — 60 minut
+Want automatic project instructions? After reviewing the starter, author your own `AGENTS.md` (or ignored `AGENTS.override.md` for personal notes). See [Hermes context file precedence](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files). No project instruction file is written for you.
 
-Pełny plan w [SKILL.md](skills/hermes-workspace-os/SKILL.md). Skrót:
+## Contribute
 
-1. **Vault + memory** (35 min) → 2. **SOUL.md** (5) → 3. **AGENTS.md** (10) →
-4. **Skills** (10) → 5. **Cron read-only z limitem** (10) → 6. **Test tool calls** (5)
+Run `python3 -m unittest discover -s tests -v`. Keep examples fictional, templates free of private data and core workflows independent of specific providers. See the [contribution guide](CONTRIBUTING.md).
 
-## Checklist audytu istniejącego workspace
-
-W [SKILL.md](skills/hermes-workspace-os/SKILL.md) — 13 pytań tak/nie: ACTIVE_CONTEXT,
-continuity cronów, approvals, profile, prompt cache, budget caps, QA steps, failbook.
-
-## Filozofia
-
-> Traktuj agenta jak członka zespołu z pamięcią i nawykami, a nie chatbota.
-> Różnica między "używam AI" a "mam cyfrowego pracownika" to: Vault + Skills + korekty w czasie.
-
-## Licencja
-
-MIT
+[MIT license](LICENSE). Community project, not an official Nous Research product.
