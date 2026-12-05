@@ -38,3 +38,7 @@
 - Verify `npx skills add aievolutionpl/agent-workspace` discovery; skills sit under `starter/`, so the CLI depends on its recursive fallback.
 - Hermes `skills.write_approval` staging could become the review step for Dreaming proposals.
 - Add a license file to `aievolutionpl/company-brain` so the catalog entry can state one.
+
+## 2.1.0: ICM patterns
+
+Reviewed [RinDig/icm-architect](https://github.com/RinDig/icm-architect) at `8bc2f56`. Adopted the parts that fit a project workspace: folder contracts with explicit inputs and a Do NOT load line, factory vs product, a machine-readable verdict line, the walk test as `tools/check.py`, generated indexes, and the Restructure mode as `workspace-restructure`. Left out: the full pipeline/context-map/system-map forms and quote checking (`quotes.py`), which suit dedicated workspaces better; the catalog links the original skill for those.

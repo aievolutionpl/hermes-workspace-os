@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="26 skilli" src="https://img.shields.io/badge/skille-26-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="27 skilli" src="https://img.shields.io/badge/skille-27-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code, Cursor albo czat" src="https://img.shields.io/badge/agenci-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20Cursor%20·%20czat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero zależności" src="https://img.shields.io/badge/zależności-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -21,7 +21,7 @@
   <a href="README.md">English</a> ·
   <a href="#szybki-start">Szybki start</a> ·
   <a href="#co-agent-ma-przeczytać">Kolejność czytania</a> ·
-  <a href="#26-skilli">Skille</a> ·
+  <a href="#27-skilli">Skille</a> ·
   <a href="#company-brain">Company brain</a> ·
   <a href="#aktualizacja">Aktualizacja</a> ·
   <a href="SECURITY.md">Bezpieczeństwo</a>
@@ -54,6 +54,7 @@ python3 workspace.py doctor ../my-agent-workspace
 | Opcja | Co robi |
 | --- | --- |
 | `--claude` | Kopiuje też skille do `.claude/skills/`, gdzie szuka ich Claude Code |
+| `--gemini` | Dodaje `GEMINI.md`, jednolinijkowy wskaźnik na `AGENTS.md` dla Gemini CLI |
 | `--track-memory` | Git śledzi tablicę zadań, kontekst, pamięć i dowody. Tylko dla prywatnego repo |
 | `--no-git` | Zwykły folder bez `git init` |
 
@@ -111,7 +112,7 @@ flowchart LR
 
 Raporty dzienne i tygodniowe czytają lokalny dziennik. **Dreaming** wyłapuje lekcje powtarzające się w różnych zadaniach i proponuje jedną zmianę. Nigdy sam nie zmienia pamięci ani skilli. Polecenia i dane demo: [GUIDE](starter/GUIDE.md).
 
-## 26 skilli
+## 27 skilli
 
 <p align="center">
   <img src="assets/skills-stack.webp" alt="Skille warstwowo: wbudowane w rdzeniu, podlinkowane wokół" width="80%">
@@ -126,7 +127,7 @@ Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_M
 | `workspace-docs` | `workspace-reels` | `workspace-research` | `workspace-continuity` |
 | `workspace-step-beyond` | `workspace-meta-ads` | `workspace-verify` | `workspace-coordinate` |
 | `workspace-knowledge` | `workspace-seo` | `workspace-git-review` | `workspace-memory` |
-|  | `workspace-grill` | `workspace-handoff` | `workspace-report` |
+| `workspace-restructure` | `workspace-grill` | `workspace-handoff` | `workspace-report` |
 |  |  | `workspace-automation-plan` | `workspace-dreaming` |
 |  |  |  | `workspace-skill-scout` |
 
@@ -144,6 +145,17 @@ Agent pisze ogólniki albo zmyśla, gdy nie zna firmy. `workspace-company-brain`
 - `memory/FACTS.md` trzyma jedną linijkę-wskaźnik na klienta, nigdy drugą kopię faktów.
 
 CLI jest opcjonalne i instalujesz je sam. Bez niego skill działa w trybie ręcznym z tym samym kontraktem plików. Foldery klientów są ignorowane przez Git.
+
+## Foldery, które mówią agentowi, co wczytać
+
+Zapożyczone z [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) i skilla [icm-architect](https://github.com/RinDig/icm-architect): niech struktura folderów robi orkiestrację.
+
+- **Kontrakty projektów.** Powtarzalny projekt dostaje `projects/<id>/CONTEXT.md`: dokładne wejścia (ten przebieg vs zawsze), linię *Do NOT load*, proces, wyniki i kontrolę. Agent wczytuje to i nic więcej.
+- **Fabryka vs produkt.** Stałe materiały (głos, zasady, marka) leżą w `projects/<id>/reference/`, a praca z danego przebiegu w `output/<task-id>/`.
+- **Status na dysku.** Pierwsza linia `evidence/<task-id>/verify.md` to werdykt: `pass`, `fail: <powód>` albo `blocked: <powód>`. Fail zatrzymuje pracę w tym miejscu.
+- **Walk test.** `python3 tools/check.py` sprawdza każdy względny link i wejście kontraktu, łapie za duże pliki routingu i wypisuje werdykty zadań. `doctor` też go uruchamia.
+- **Generowane indeksy.** `python3 tools/index.py <folder>` tworzy `_index.md` z tytułów, opisów i statusów notatek.
+- **Porządkowanie.** `workspace-restructure` przenosi bałagan do tego układu: inwentaryzacja, klasyfikacja, szukanie odwołań, zatwierdzona mapa przeniesień, kopiuj-sprawdź-usuń.
 
 ## Pamięć, która przetrwa nowy czat
 

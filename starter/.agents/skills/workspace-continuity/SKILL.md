@@ -11,7 +11,7 @@ metadata:
 
 **Inputs:** The project task ID, current evidence, decision owners and approved sharing scope.
 
-Read current context before the task board. Reconcile status against evidence. Put the next action in the context, the state in the board, stable sourced facts in Facts and reasoning in Decisions. Record an unresolved conflict as open. At handoff, leave a small handoff packet with links instead of copying all notes. Archive superseded entries only with project-owner approval.
+Read current context before the task board. Reconcile status against evidence: status is what exists on disk, including line 1 of each `evidence/<task-id>/verify.md`; `python3 tools/check.py` lists them and any broken links. A project with a `CONTEXT.md` contract tells you exactly which inputs to load; load nothing else. Put the next action in the context, the state in the board, stable sourced facts in Facts and reasoning in Decisions. Record an unresolved conflict as open. At handoff, leave a small handoff packet with links instead of copying all notes. Archive superseded entries only with project-owner approval.
 
 **Pre-flight:** A fresh session can name the owner, next action and evidence without seeing old conversations. No secrets, transcripts or other project memory appear in the handoff.
 

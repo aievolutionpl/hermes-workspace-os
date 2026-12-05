@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.1.0
+
+Patterns adapted from [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) (Van Clief & McDermott) and [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (MIT). Ideas only; no code copied.
+
+- New skill `workspace-restructure`: inventory, classify (catalog, contract, factory, product, dead), find referrers, approved move map with case-folding check, copy-verify-remove, walk test.
+- `templates/CONTEXT.md`: project contracts with exact inputs (this run vs every run), a Do NOT load line, process, outputs and check. `workspace-intake` creates one for repeating projects.
+- Factory vs product: stable material in `projects/<id>/reference/`, each run in `output/<task-id>/`.
+- Verdict on line 1 of `evidence/<task-id>/verify.md` (`pass`, `fail: <why>`, `blocked: <why>`); a fail stops the work.
+- `tools/check.py`: broken relative links, `@` imports and contract inputs, oversized routing files, task verdicts. `doctor` runs it as warnings.
+- `tools/index.py`: generated `_index.md` from note frontmatter and headings; `workspace-knowledge` uses it.
+- `--gemini` adds `GEMINI.md`, a one-line pointer to `AGENTS.md`.
+- `workspace-plan` gained the don't-over-structure ladder; handoff and continuity read status from disk.
+- ICM Architect pinned in the catalog.
+
 ## 2.0.0
 
 ### Portable across agents

@@ -14,4 +14,6 @@ metadata:
 3. For each step specify inputs, output, verification and risks. Mark decisions or external actions requiring approval; distinguish assumptions from facts.
 4. Put the plan in the canonical task or an authorized local artifact, link it from the task, and check that the first action is immediately executable. A plan is not evidence that work is done.
 
+**Don't over-structure:** climb the ladder only when the rung below repeats: chat, then a saved prompt or one skill, then a project contract (`projects/<id>/CONTEXT.md`), then a multi-step pipeline. Put a checkpoint wherever a person would naturally stop to review; the earliest check is the cheapest correction.
+
 When learning this workflow, read [the worked example](references/example.md).

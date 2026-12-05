@@ -22,8 +22,9 @@ A good task can be picked up and checked by someone who never saw the chat.
    - **Approval needed:** any publish, send, spend, delete or account change.
    - **Next action:** one concrete step.
 3. If the task is for a real business and `projects/<client>/brain/output/AGENT_CONTEXT.md` exists, link it under Inputs. If it does not and the work is branded, suggest `workspace-company-brain`.
-4. Resolve cheap choices with a written assumption. Ask only when the answer changes scope, access, recipient or cost.
-5. Reread the task as a stranger: can you tell what done looks like and how to check it?
+4. If the work will repeat for the same project (a monthly report, a client's weekly posts), give the project a contract: copy [the contract template](../../../templates/CONTEXT.md) to `projects/<id>/CONTEXT.md` with exact input paths, a Do NOT load line and the check. Stable material (voice, rules, brand) goes in `projects/<id>/reference/`; each run's work goes in `output/<task-id>/`. One-off tasks don't need a contract.
+5. Resolve cheap choices with a written assumption. Ask only when the answer changes scope, access, recipient or cost.
+6. Reread the task as a stranger: can you tell what done looks like and how to check it?
 
 ## Acceptance criteria that work
 
