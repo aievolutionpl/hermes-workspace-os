@@ -2,7 +2,7 @@
 
 ## Daily loop / Na co dzień
 
-1. **Resume.** Read `ACTIVE_CONTEXT.md` then the relevant item in `TASKS.md`. Load only the skill that fits the next move. / Wznów od kontekstu i jednej karty; dobierz skill do następnej czynności.
+1. **Resume.** Read `ACTIVE_CONTEXT.md` then the relevant item in `TASKS.md`. Use the [skill router](ROUTER.md) to recommend the next skill; load only the skill that fits the current bottleneck. / Wznów od kontekstu i jednej karty; dobierz skill do następnej czynności.
 2. **Deliver.** Put the result in `output/` and record how you checked it in a short note under `evidence/`. Link both from the task; distinguish checked results from drafts. / Zapisz wynik i dowód sprawdzenia, a na tablicy zostaw linki.
 3. **Close.** Update the task once; leave the next action in `ACTIVE_CONTEXT.md`. Log a structured activity entry only if you want it included in reports. / Zaktualizuj zadanie i podaj pierwszy kolejny krok. Dodaj wpis do dziennika, jeśli ma trafić do raportu.
 

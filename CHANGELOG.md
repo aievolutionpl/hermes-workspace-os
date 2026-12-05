@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0
+
+- Read-only EN/PL skill router integrated into agent instructions, with explicit overrides, ambiguity fallback, client preflight and JSON output. No automatic external actions or skill installs.
+- Six portable skills: router, humanizer, improve, ad-creative, social-content and visual-qa. All include fictional worked examples and MIT licensing.
+- Meta Ads connects test planning to art direction and visual QA, with optional pinned production tooling. Social Motion Studio added to the catalog.
+- 33 bundled skills; bilingual README, SVG labels and onboarding updated. Router coverage, privacy, CLI and sequence tests added.
+- Existing manifest upgrade rules preserve user edits and memory; new router files are added as ordinary shipped files.
+
 ## 2.1.0
 
 Patterns adapted from [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) (Van Clief & McDermott) and [RinDig/icm-architect](https://github.com/RinDig/icm-architect) (MIT). Ideas only; no code copied.

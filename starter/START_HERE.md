@@ -7,7 +7,7 @@ This directory is your project workspace. Your agent (Hermes, Codex, Claude Code
 | Resume work | [ACTIVE_CONTEXT.md](ACTIVE_CONTEXT.md), then [TASKS.md](TASKS.md) |
 | Find a fact or a decision | [memory/FACTS.md](memory/FACTS.md) or [memory/DECISIONS.md](memory/DECISIONS.md) |
 | Start a task, document a decision, or hand off work | [templates/](templates/) |
-| Pick a workflow | [Skill map / Mapa skilli](SKILL_MAP.md) |
+| Pick a workflow | [Auto router / Automatyczny dobór skilli](ROUTER.md), then [Skill map](SKILL_MAP.md) |
 | Work for a real business / Praca dla klienta | `workspace-company-brain`, then `projects/<client>/brain/output/AGENT_CONTEXT.md` |
 | Update to a newer starter | `python3 workspace.py upgrade <this folder>` from the starter checkout |
 | Run a daily report, weekly report or Dreaming preview | [Guide / Przewodnik](GUIDE.md) |
@@ -19,7 +19,7 @@ New session?            → ACTIVE_CONTEXT.md → TASKS.md
 Need a confirmed fact?  → memory/FACTS.md
 Why was it decided?     → memory/DECISIONS.md
 Is it really done?      → evidence/<task-id>/
-Starting real work?     → SKILL_MAP.md (one skill)
+Starting real work?     → ROUTER.md / SKILL_MAP.md (one skill)
 Finishing?              → TASKS.md once → stable facts → one next action
 ```
 
