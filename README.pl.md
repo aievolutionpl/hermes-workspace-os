@@ -5,9 +5,9 @@
 <h1 align="center">Agent Workspace</h1>
 
 <p align="center">
-  <b>Nowy czat. Ten sam projekt.</b><br>
-  Przenośne, oparte na plikach środowisko pracy z AI.<br>
-  Kontekst, decyzje, skille i sprawdzone wyniki zostają z projektem.
+  <b>Agent zapomina. Ten folder nie.</b><br>
+  Przenośny workspace z pamięcią projektu, 33 skillami i sprawdzonymi przekazaniami.<br>
+  Nowy czat. Ten sam projekt. Działa z agentem, którego już używasz.
 </p>
 
 <p align="center">

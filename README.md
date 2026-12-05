@@ -5,9 +5,9 @@
 <h1 align="center">Agent Workspace</h1>
 
 <p align="center">
-  <b>New chat. Same project.</b><br>
-  A portable, file-based operating structure for AI-assisted projects.<br>
-  Keep context, decisions, reusable skills and verified results across sessions and tools.
+  <b>Your agent forgets. This folder does not.</b><br>
+  A portable workspace with durable project memory, 33 skills and verified handoffs.<br>
+  New chat. Same project. Works with the agent you already use.
 </p>
 
 <p align="center">
