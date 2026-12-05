@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="assets/workspace-banner.webp" alt="Agent Workspace: new chat, same project" width="100%">
+  <img src="assets/readme/hero-en.svg" alt="Agent Workspace: new chat, same project" width="100%">
 </p>
 
 <h1 align="center">Agent Workspace</h1>
 
 <p align="center">
   <b>New chat. Same project.</b><br>
-  A folder your AI agent can pick up tomorrow, with the brief, the last decision and the next step.
+  A portable, file-based operating structure for AI-assisted projects.<br>
+  Keep context, decisions, reusable skills and verified results across sessions and tools.
 </p>
 
 <p align="center">
@@ -29,15 +30,34 @@
 
 ---
 
-## Why
+## Why Agent Workspace?
 
-Every new chat forgets. You re-explain the brief, the agent asks again what was decided, and yesterday's evidence is buried in a scrollback nobody reads.
+AI agents are useful at individual tasks, but ongoing projects need something more than a good prompt. When the conversation resets, decisions, unfinished work and verification details can be lost. Switching tools can mean explaining the same project again.
 
-Agent Workspace is the structure we run every day with [Hermes](https://hermes-agent.nousresearch.com/), turned into a public starter. **One rule holds it together: every piece of information has exactly one home.** A new agent reads a short entry point, opens the linked task and carries on.
+**Agent Workspace turns the project folder into a durable working context.** It is a lightweight starter, not a new AI model, hosted service or agent runtime. You use the AI tools you already have.
+
+| Without a shared workspace | With Agent Workspace |
+| --- | --- |
+| Repeat the brief in each chat | Start from the current context and the named task |
+| Decisions disappear into conversation history | Keep approved decisions and sourced facts in dedicated files |
+| Ask the agent to invent a process each time | Select a relevant, reusable skill for the next step |
+| “Done” is just a message | Record the actual check and its result |
+| Switching agents means starting over | Hand off the result, status and next action in the same folder |
+
+These are intended workflow benefits, not measured speed or token-saving guarantees. They depend on the agent following the instructions and having access to the project files.
 
 <p align="center">
-  <img src="assets/workspace-anatomy.webp" alt="Anatomy of an agent workspace: memory, skills, projects, evidence, reports and playbooks around one agent" width="88%">
+  <img src="assets/readme/architecture-en.svg" alt="Architecture: compatible agents read AGENTS.md and access context, memory, skills, output and evidence in a shared folder" width="100%">
 </p>
+
+The project grew out of our work with [Hermes](https://hermes-agent.nousresearch.com/) and is designed to be portable across file-capable assistants. **One rule holds it together: every piece of information has exactly one home.**
+
+### Who is it for?
+
+- **Developers:** keep a bug fix, design decision, test result and handoff together across coding sessions.
+- **Creative teams and agencies:** reuse brand references, approved claims and content procedures across campaigns.
+- **Researchers and operators:** preserve source-backed facts, task ownership, checks and repeatable workflows.
+- **Anyone using several AI tools:** choose the best tool for each step without making the chat transcript your project database.
 
 ## Quick start
 
@@ -67,7 +87,16 @@ Every workspace ships an `AGENTS.md` with the read order and rules, and its skil
 | **Hermes** | Reads `AGENTS.md` and `.agents/skills/`. Review the skills, then run `hermes skills trust` inside the workspace (`hermes skills untrust` reverts it). |
 | **Codex, Cursor, OpenCode, Copilot** | Open the folder. `AGENTS.md` and `.agents/skills/` are picked up natively. |
 | **Claude Code** | Create the workspace with `--claude` (or run `upgrade --claude` later). `CLAUDE.md` imports `AGENTS.md`. |
+| **Gemini CLI** | Create or upgrade with `--gemini`. `GEMINI.md` points to `AGENTS.md`; follow the read order and open the relevant skill. |
 | **Chat only** | `python3 workspace.py bootstrap --skill workspace-reels`, paste the packet with your brief. You save the files. |
+
+### Your first prompt
+
+Open the generated workspace in your agent, then try:
+
+> Read START_HERE.md, ACTIVE_CONTEXT.md and TASKS.md. Identify the current task or create one from my brief. Choose one skill from SKILL_MAP.md. Work in the project folder, verify the result and save the next action before stopping. Ask before publishing or making external changes.
+
+In chat-only mode you paste the bootstrap packet and save the returned files yourself. See the [connection guide](starter/BOOTSTRAP.md) for all modes.
 
 ## What should the agent read?
 
@@ -96,26 +125,33 @@ Finishing?
 
 ## The work loop
 
-```mermaid
-flowchart LR
-  A[Brief] --> B[Build]
-  B --> C[Verify]
-  C --> D[Handoff]
-  D --> E[Review]
-  E -. Dreaming proposes .-> F[Better skill]
-  F -. you approve .-> B
-```
-
 <p align="center">
-  <img src="assets/first-task-flow.webp" alt="From brief to better work: brief, build, verify, handoff, review" width="70%">
+  <img src="assets/readme/work-loop-en.svg" alt="Work loop: intake and plan, build, verify, handoff, then review and propose improvements for human approval" width="100%">
 </p>
 
-Daily and weekly reports read a local journal. **Dreaming** spots lessons repeated across different tasks and proposes one change. It never rewrites memory or skills by itself. Commands and demo data: [GUIDE](starter/GUIDE.md).
+The workflow is simple: define a testable outcome, select the appropriate procedure, execute it, save evidence and leave a clear next action. If a check fails or a requirement is missing, record the failure or blocker rather than claiming success.
+
+### Example: one website, two sessions
+
+Imagine a small business asks you to improve its landing page. This is an illustrative scenario, not an actual project run.
+
+| Session | Work | What survives |
+| --- | --- | --- |
+| Day 1 · Codex | Define the task, load the design and build skills in sequence, implement a small change | Task ID, agreed direction, changed files |
+| Before stopping | Run the appropriate checks, record the verdict and write the handoff | Evidence and the exact next action |
+| Day 2 · Claude Code | Open the same accessible workspace and read the named task | Continue the outstanding work without reconstructing the previous conversation |
+| Review | Inspect the results and any repeated verification problems | A proposed improvement, only applied after human approval |
+
+The agents are examples; their roles are not hard-coded. Sharing a folder is not automatic synchronization or concurrent task orchestration. Use one writer per shared record, and [workspace-coordinate](starter/.agents/skills/workspace-coordinate/SKILL.md) when multiple contributors are involved.
+
+### Learning without silent changes
+
+Daily and weekly reports read a local activity journal. **Dreaming** looks for a recurring pattern backed by evidence across tasks and proposes one small, reversible improvement, or no change if evidence is insufficient. It never rewrites memory or skills by itself. See [GUIDE](starter/GUIDE.md) for commands, fictional demo data and human review.
 
 ## 27 skills
 
 <p align="center">
-  <img src="assets/skills-stack.webp" alt="Skills, stacked: built-in skills at the core, linked upstream skills around them" width="80%">
+  <img src="assets/readme/skills-en.svg" alt="27 reusable skills grouped into creation, growth, project operations and agent learning" width="100%">
 </p>
 
 Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](starter/SKILL_MAP.md). Every skill passes the Agent Skills spec check (`python3 workspace.py check-skills`) and its description says when to use it, so agents pick the right one.
@@ -160,7 +196,7 @@ Borrowed from [Interpretable Context Methodology](https://arxiv.org/abs/2603.160
 ## Memory that survives a new chat
 
 <p align="center">
-  <img src="assets/workspace-map.webp" alt="What your agent keeps: context, tasks, facts, decisions, evidence" width="70%">
+  <img src="assets/readme/memory-en.svg" alt="Project memory: context, tasks, facts, decisions, verification evidence and project contracts" width="100%">
 </p>
 
 | Home | Keeps | Never keeps |
@@ -169,6 +205,8 @@ Borrowed from [Interpretable Context Methodology](https://arxiv.org/abs/2603.160
 | `TASKS.md` | ID, owner, status, evidence link | Guesses marked as done |
 | `memory/FACTS.md` | Verified statements with a source | Temporary observations |
 | `memory/DECISIONS.md` | Who decided, why, when to revisit | Conclusions without authority |
+| `projects/<id>/CONTEXT.md` | Exact project inputs, process and check | Facts or drafts copied from other files |
+| `output/<task-id>/` | The deliverable for a particular run | Stable reference material |
 | `projects/<client>/brain/` | Client facts with status and sources | Unconfirmed claims marked as public |
 | `evidence/<task-id>/` | The real check and its result | Secrets or account exports |
 | `learning/` | Proposals waiting for your review | Auto-applied changes |
@@ -190,6 +228,12 @@ Each workspace records a manifest with file hashes in `.workspace/manifest.json`
 ## Try it in two minutes
 
 Start your agent in the new workspace and paste the prompt from [the fictional garden brief](starter/examples/community-garden/brief.md). A good run saves `output/garden-handoff.md`, updates `TASKS.md` and **leaves the unfilled watering slot open** instead of inventing a volunteer. Compare with [the reference handoff](starter/examples/community-garden/expected-handoff.md).
+
+## What it is (and is not)
+
+Agent Workspace is a local, human-readable project structure plus Python utilities and a library of reusable skill instructions. Setup does not require an AI API key or third-party Python packages; your chosen AI assistant may still need its own subscription, model access and tools.
+
+It does **not** make every assistant remember automatically, enforce permissions as a sandbox, provide a model, synchronize devices or start a background agent. Continuity comes from maintaining the workspace files. Use appropriate access controls, review skills before trusting them and keep sensitive client data out of shared workspaces.
 
 ## What it never does
 

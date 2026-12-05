@@ -17,6 +17,16 @@ ROOT_FILES = {
     "tests/test_public_tree.py", "tests/test_workspace.py", "tests/test_review.py",
     "assets/workspace-banner.webp", "assets/workspace-map.webp", "assets/first-task-flow.webp",
     "assets/workspace-anatomy.webp", "assets/skills-stack.webp",
+    "assets/readme/hero-en.svg",
+    "assets/readme/architecture-en.svg",
+    "assets/readme/work-loop-en.svg",
+    "assets/readme/skills-en.svg",
+    "assets/readme/memory-en.svg",
+    "assets/readme/hero-pl.svg",
+    "assets/readme/architecture-pl.svg",
+    "assets/readme/work-loop-pl.svg",
+    "assets/readme/skills-pl.svg",
+    "assets/readme/memory-pl.svg",
 }
 
 

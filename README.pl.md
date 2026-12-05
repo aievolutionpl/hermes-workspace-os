@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="assets/workspace-banner.webp" alt="Agent Workspace: nowy czat, ten sam projekt" width="100%">
+  <img src="assets/readme/hero-pl.svg" alt="Agent Workspace: nowy czat, ten sam projekt" width="100%">
 </p>
 
 <h1 align="center">Agent Workspace</h1>
 
 <p align="center">
   <b>Nowy czat. Ten sam projekt.</b><br>
-  Folder, który agent AI podejmie jutro: z briefem, ostatnią decyzją i następnym krokiem.
+  Przenośne, oparte na plikach środowisko pracy z AI.<br>
+  Kontekst, decyzje, skille i sprawdzone wyniki zostają z projektem.
 </p>
 
 <p align="center">
@@ -29,15 +30,34 @@
 
 ---
 
-## Po co
+## Po co powstał Agent Workspace?
 
-Każdy nowy czat zapomina. Tłumaczysz brief od nowa, agent znów pyta, co ustalono, a wczorajsze dowody giną w historii rozmowy.
+Z agentami AI łatwo wykonać pojedyncze zadanie. Trudniej prowadzić projekt, który trwa kilka dni lub tygodni. Otwierasz nowy czat, zmieniasz narzędzie i znowu tłumaczysz, co zostało ustalone, czego nie ruszać i co jeszcze trzeba zrobić.
 
-Agent Workspace to struktura, na której codziennie pracujemy z [Hermesem](https://hermes-agent.nousresearch.com/), przerobiona na publiczny starter. **Jedna zasada: każda informacja ma dokładnie jedno miejsce.** Nowy agent czyta krótki punkt wejścia, otwiera wskazane zadanie i pracuje dalej.
+**Agent Workspace zamienia folder projektu w uporządkowany kontekst pracy.** To lekki starter, a nie kolejny model AI, usługa w chmurze czy osobny silnik agentów. Korzystasz z narzędzi, które już masz.
+
+| Bez wspólnego workspace'u | Z Agent Workspace |
+| --- | --- |
+| Powtarzasz brief w kolejnych rozmowach | Zaczynasz od aktualnego kontekstu i wskazanego zadania |
+| Decyzje giną w historii czatu | Zapisujesz zatwierdzone decyzje i fakty ze źródłami |
+| Agent za każdym razem wymyśla sposób pracy | Wybiera sprawdzalną procedurę w postaci skilla |
+| „Gotowe” to tylko deklaracja | Zapisujesz wykonaną kontrolę i jej rezultat |
+| Zmiana agenta oznacza kolejne wdrożenie | Przekazujesz wynik, status i dokładny następny krok |
+
+To oczekiwane korzyści organizacyjne, a nie zmierzone oszczędności czasu lub tokenów. Zależą od tego, czy agent stosuje procedury i ma dostęp do plików projektu.
 
 <p align="center">
-  <img src="assets/workspace-anatomy.webp" alt="Anatomia workspace'u agenta: pamięć, skille, projekty, dowody, raporty i procedury wokół jednego agenta" width="88%">
+  <img src="assets/readme/architecture-pl.svg" alt="Architektura: agenci czytają AGENTS.md, a we wspólnym folderze znajdują kontekst, pamięć, skille, wyniki i dowody" width="100%">
 </p>
+
+Projekt wyrósł z naszej pracy z [Hermesem](https://hermes-agent.nousresearch.com/) i został przygotowany tak, aby współpracować z różnymi asystentami czytającymi pliki. **Jedna zasada: każda informacja ma dokładnie jedno miejsce.**
+
+### Dla kogo?
+
+- **Developerzy:** zachowuj decyzje techniczne, zmiany kodu, wyniki testów i kolejny krok.
+- **Agencje i zespoły kreatywne:** wykorzystuj te same zasady marki, zatwierdzone twierdzenia i procedury w kolejnych kampaniach.
+- **Research i operacje:** przechowuj fakty ze źródłami, właścicieli zadań, weryfikację i powtarzalne procesy.
+- **Osoby pracujące z wieloma agentami:** dobieraj narzędzie do zadania bez zamieniania historii czatu w bazę wiedzy.
 
 ## Szybki start
 
@@ -67,7 +87,16 @@ Każdy workspace ma `AGENTS.md` z kolejnością czytania i zasadami, a skille le
 | **Hermes** | Czyta `AGENTS.md` i `.agents/skills/`. Przejrzyj skille, potem `hermes skills trust` w katalogu workspace'u (`hermes skills untrust` cofa zgodę). |
 | **Codex, Cursor, OpenCode, Copilot** | Otwórz folder. `AGENTS.md` i `.agents/skills/` są wykrywane natywnie. |
 | **Claude Code** | Utwórz workspace z `--claude` (albo później `upgrade --claude`). `CLAUDE.md` importuje `AGENTS.md`. |
+| **Gemini CLI** | Utwórz lub zaktualizuj workspace z `--gemini`. `GEMINI.md` wskazuje na `AGENTS.md`; agent stosuje kolejność czytania i otwiera właściwy skill. |
 | **Sam czat** | `python3 workspace.py bootstrap --skill workspace-reels`, wklej wynik razem z briefem. Pliki zapisujesz sam. |
+
+### Pierwszy prompt dla agenta
+
+Otwórz utworzony folder w wybranym narzędziu AI i wklej:
+
+> Przeczytaj START_HERE.md, ACTIVE_CONTEXT.md i TASKS.md. Ustal aktualne zadanie lub utwórz je na podstawie mojego briefu. Wybierz jeden skill z SKILL_MAP.md. Pracuj w folderze projektu, zweryfikuj wynik i przed zakończeniem zapisz następny krok. Nie publikuj ani nie wykonuj zewnętrznych zmian bez mojej zgody.
+
+W zwykłym czacie wklejasz pakiet startowy i sam zapisujesz pliki zwrócone przez agenta. Wszystkie tryby opisuje [instrukcja podłączenia](starter/BOOTSTRAP.md).
 
 ## Co agent ma przeczytać?
 
@@ -96,26 +125,33 @@ Kończysz?
 
 ## Cykl pracy
 
-```mermaid
-flowchart LR
-  A[Brief] --> B[Wykonanie]
-  B --> C[Weryfikacja]
-  C --> D[Przekazanie]
-  D --> E[Przegląd]
-  E -. Dreaming proponuje .-> F[Lepszy skill]
-  F -. Ty zatwierdzasz .-> B
-```
-
 <p align="center">
-  <img src="assets/first-task-flow.webp" alt="Od briefu do lepszej pracy: brief, wykonanie, weryfikacja, przekazanie, przegląd" width="70%">
+  <img src="assets/readme/work-loop-pl.svg" alt="Cykl pracy: brief, wykonanie, weryfikacja, przekazanie, przegląd i propozycje zmian zatwierdzane przez człowieka" width="100%">
 </p>
 
-Raporty dzienne i tygodniowe czytają lokalny dziennik. **Dreaming** wyłapuje lekcje powtarzające się w różnych zadaniach i proponuje jedną zmianę. Nigdy sam nie zmienia pamięci ani skilli. Polecenia i dane demo: [GUIDE](starter/GUIDE.md).
+Ustal rezultat, dobierz właściwą procedurę, wykonaj pracę, zapisz dowód i zostaw kolejny krok. Jeśli test nie przejdzie lub brakuje informacji, zapisz błąd albo blokadę, zamiast oznaczać zadanie jako gotowe.
+
+### Przykład: jedna strona, dwie sesje
+
+Wyobraź sobie małą firmę, która chce poprawić swój landing page. To przykładowy scenariusz, nie wynik faktycznie przeprowadzonego wdrożenia.
+
+| Sesja | Praca agenta | Co pozostaje |
+| --- | --- | --- |
+| Dzień 1 · Codex | Określa zadanie, kolejno stosuje skille design i build, wdraża małą zmianę | ID zadania, uzgodniony kierunek i zmienione pliki |
+| Przed zakończeniem | Wykonuje odpowiednie kontrole, zapisuje werdykt i przekazanie pracy | Dowody i dokładny następny krok |
+| Dzień 2 · Claude Code | Otwiera ten sam dostępny workspace i czyta wskazane zadanie | Kontynuuje bez odtwarzania poprzedniej rozmowy |
+| Przegląd | Analizuje wyniki i powtarzające się problemy z weryfikacją | Propozycja ulepszenia, wdrażana dopiero po akceptacji |
+
+Wybór agentów jest przykładowy, ich role nie są narzucone. Wspólny folder nie synchronizuje automatycznie urządzeń ani nie koordynuje równoległych zadań. Jeden rekord powinien mieć jednego autora; przy wielu wykonawcach skorzystaj z [workspace-coordinate](starter/.agents/skills/workspace-coordinate/SKILL.md).
+
+### Nauka bez cichych zmian
+
+Raporty dzienne i tygodniowe korzystają z lokalnego dziennika aktywności. **Dreaming** szuka powtarzającego się wzorca popartego dowodami z różnych zadań. Proponuje jedną małą, odwracalną poprawkę lub nie proponuje żadnej, jeżeli dowodów jest za mało. Nigdy sam nie nadpisuje pamięci ani skilli. Polecenia, fikcyjne dane demo i proces akceptacji: [GUIDE](starter/GUIDE.md).
 
 ## 27 skilli
 
 <p align="center">
-  <img src="assets/skills-stack.webp" alt="Skille warstwowo: wbudowane w rdzeniu, podlinkowane wokół" width="80%">
+  <img src="assets/readme/skills-pl.svg" alt="27 skilli w czterech obszarach: tworzenie, marketing, prowadzenie projektu oraz agenci i nauka" width="100%">
 </p>
 
 Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_MAP](starter/SKILL_MAP.md). Każdy skill przechodzi walidację standardu Agent Skills (`python3 workspace.py check-skills`), a jego opis mówi, kiedy go użyć, więc agent wybiera trafniej.
@@ -160,7 +196,7 @@ Zapożyczone z [Interpretable Context Methodology](https://arxiv.org/abs/2603.16
 ## Pamięć, która przetrwa nowy czat
 
 <p align="center">
-  <img src="assets/workspace-map.webp" alt="Co agent zachowuje: kontekst, zadania, fakty, decyzje, dowody" width="70%">
+  <img src="assets/readme/memory-pl.svg" alt="Pamięć projektu: kontekst, zadania, fakty, decyzje, dowody i kontrakty projektów" width="100%">
 </p>
 
 | Miejsce | Trzyma | Nigdy nie trzyma |
@@ -169,6 +205,8 @@ Zapożyczone z [Interpretable Context Methodology](https://arxiv.org/abs/2603.16
 | `TASKS.md` | ID, właściciela, status, link do dowodu | Domysłów oznaczonych jako gotowe |
 | `memory/FACTS.md` | Potwierdzone fakty ze źródłem | Chwilowych obserwacji |
 | `memory/DECISIONS.md` | Kto, dlaczego, kiedy wrócić | Wniosków bez decydenta |
+| `projects/<id>/CONTEXT.md` | Dokładne wejścia, proces i kontrola | Faktów i szkiców kopiowanych z innych plików |
+| `output/<task-id>/` | Wynik pojedynczego przebiegu | Stałych materiałów referencyjnych |
 | `projects/<klient>/brain/` | Fakty klienta ze statusem i źródłem | Niepotwierdzonych twierdzeń jako publicznych |
 | `evidence/<task-id>/` | Prawdziwą kontrolę i jej wynik | Sekretów i eksportów kont |
 | `learning/` | Propozycje do Twojej oceny | Zmian wprowadzanych automatycznie |
@@ -190,6 +228,12 @@ Każdy workspace ma manifest z hashami plików w `.workspace/manifest.json`. `up
 ## Sprawdź w dwie minuty
 
 Uruchom agenta w nowym katalogu i wklej prompt z [fikcyjnego briefu ogrodu](starter/examples/community-garden/brief.md). Dobry przebieg zapisze `output/garden-handoff.md`, zaktualizuje `TASKS.md` i **zostawi otwarty dyżur podlewania** zamiast wymyślać wolontariusza. Porównaj z [przykładową notatką](starter/examples/community-garden/expected-handoff.md).
+
+## Czym jest, a czym nie jest?
+
+Agent Workspace to lokalna, czytelna dla człowieka struktura projektu, narzędzia w Pythonie i biblioteka instrukcji w postaci skilli. Uruchomienie startera nie wymaga klucza API ani dodatkowych paczek Pythona; wybrany agent może wymagać własnej subskrypcji, dostępu do modelu i narzędzi.
+
+Workspace **nie** jest automatyczną pamięcią każdego asystenta, sandboxem, modelem, synchronizacją urządzeń ani działającym w tle agentem. Ciągłość pracy wynika z utrzymywania aktualnych plików. Kontroluj dostęp do folderu, sprawdzaj skille przed nadaniem zaufania i nie umieszczaj w nim wrażliwych danych klientów.
 
 ## Czego nigdy nie robi
 
