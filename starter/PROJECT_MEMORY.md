@@ -1,6 +1,6 @@
 # Project memory / Pamięć projektu
 
-**New chat, same project.** Keep enough evidence for the next agent to resume; don't preserve a transcript for its own sake. This is project memory, not Hermes profile memory or private user preferences.
+**New chat, same project.** Keep enough evidence for the next agent to resume; don't preserve a transcript for its own sake. This is project memory, not your agent's profile memory or private user preferences.
 
 ## Put each item in one place
 
@@ -9,6 +9,7 @@
 | `ACTIVE_CONTEXT.md` | Current outcome, blocker, exact next action and links | The full task board or session transcript |
 | `TASKS.md` | Task ID, owner, status, next action and evidence link | Speculation presented as a completed task |
 | `memory/FACTS.md` | Stable verified statements with source, date and scope | Temporary observations or personal preferences |
+| `projects/<client>/brain/` | Client facts with status and sources, approved public claims, brand tokens (see `workspace-company-brain`) | A second copy in `memory/FACTS.md`; keep only a pointer line there |
 | `memory/DECISIONS.md` | Who decided, why, date, alternatives, revisit trigger | Conclusions without authority or source |
 | `memory/ACTIVITY.json` | Selected outcomes and evidence for local reports | Raw chat, account details or wholesale logs |
 | `evidence/<task-id>/` | Public-safe check notes, command, outcome and artifact references | Secrets, account exports or private materials unless specifically approved and isolated |

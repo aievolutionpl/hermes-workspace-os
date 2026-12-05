@@ -10,10 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = runpy.run_path(str(ROOT / "workspace.py"))
 FILES, SKILLS = MANIFEST["FILES"], MANIFEST["SKILLS"]
 ROOT_FILES = {
-    ".gitignore", "LICENSE", "README.md", "README.pl.md",
+    ".gitignore", ".gitattributes", "LICENSE", "README.md", "README.pl.md", "AGENTS.md", "CHANGELOG.md",
     "CONTRIBUTING.md", "SECURITY.md", "docs/audit-and-roadmap.md", "docs/skill-catalog.md", "workspace.py",
+    "history/1.x.json", "scripts/check_links.py",
+    ".github/workflows/ci.yml", ".github/workflows/links.yml", ".github/workflows/release.yml",
     "tests/test_public_tree.py", "tests/test_workspace.py", "tests/test_review.py",
-    "assets/workspace-banner.png", "assets/workspace-map.png", "assets/first-task-flow.png", "assets/workspace-anatomy.png", "assets/skills-stack.png",
+    "assets/workspace-banner.webp", "assets/workspace-map.webp", "assets/first-task-flow.webp",
+    "assets/workspace-anatomy.webp", "assets/skills-stack.webp",
 }
 
 
@@ -42,8 +45,26 @@ class PublicTreeTests(unittest.TestCase):
 
     def test_skill_names_and_attribution(self):
         for name in SKILLS:
-            folder = ROOT / "starter" / ".hermes" / "skills" / name
+            folder = ROOT / "starter" / ".agents" / "skills" / name
             text = (folder / "SKILL.md").read_text(encoding="utf-8")
             self.assertRegex(text, rf"\A---\nname: {name}\ndescription: \"[^\n]+\"\nlicense: MIT\n")
+            self.assertIn("author: AI Evolution Polska and contributors", text)
+            self.assertIn("source: https://github.com/aievolutionpl/agent-workspace", text)
             self.assertIn("(references/example.md)", text)
             self.assertEqual((folder / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
+
+    def test_docs_list_every_skill(self):
+        for doc in ("starter/SKILL_MAP.md", "README.md", "README.pl.md"):
+            text = (ROOT / doc).read_text(encoding="utf-8")
+            for name in SKILLS:
+                with self.subTest(doc=doc, skill=name):
+                    self.assertIn(f"`{name}`", text)
+            if doc.startswith("README"):
+                self.assertRegex(text, rf"## {len(SKILLS)} skill")
+
+    def test_no_stale_repository_name(self):
+        old = "hermes-workspace" + "-os"
+        for name in ROOT_FILES | {f"starter/{n}" for n in FILES}:
+            if name.endswith((".md", ".py", ".yml")) and name != "docs/audit-and-roadmap.md":
+                with self.subTest(file=name):
+                    self.assertNotIn(old, (ROOT / name).read_text(encoding="utf-8"))

@@ -24,3 +24,17 @@
 
 - [Official Hermes context files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [project skills](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills#project-local-skills) and [built-in memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory) define the native boundaries.
 - [Hermes Starter](https://github.com/agent-montes/hermes-starter) demonstrates separation between public templates and private operations. [Appie Kit](https://github.com/hshalab/appie-kit) shows the convenience of a bootstrap flow; this project favors a smaller curated starter instead of a large skill catalog. No third-party skill content is copied.
+
+## Audit 2 (December 2026) and 2.0.0
+
+**Findings at `ed50458`:** no CI; three different author names and 19 of 25 skills pointing at the old repository name; descriptions without a "when to use" trigger; native discovery only in Hermes; the skill list duplicated in five places; no way to upgrade an existing workspace; workspace Git ignoring all memory, even in private repositories; about 9 MB of README images. Tests passed and all pinned catalog links resolved.
+
+**Research:** Hermes scans both `.hermes/skills/` and `.agents/skills/` in a trusted project ([skills docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)). Codex scans `.agents/skills/` from the working directory up to the repository root ([Codex skills](https://developers.openai.com/codex/skills)). Claude Code uses `.claude/skills/` and `CLAUDE.md`, which can import `AGENTS.md`. The [Agent Skills specification](https://agentskills.io/specification) asks descriptions to say what a skill does and when to use it, and keeps `SKILL.md` under 500 lines.
+
+**Done in 2.0.0** (see [CHANGELOG](../CHANGELOG.md)): `.agents/skills/` layout, shipped `AGENTS.md` and `CLAUDE.md`, `--claude` mirror, `upgrade` with a hash manifest and 1.x support, stronger `doctor`, `check-skills`, CI on three operating systems, weekly link check, release zip on tags, `--track-memory`, rewritten descriptions, five deeper core skills, `workspace-company-brain`, WebP assets.
+
+**Next candidates**
+- Regenerate `assets/skills-stack.webp`; the artwork still says 25 skills.
+- Verify `npx skills add aievolutionpl/agent-workspace` discovery; skills sit under `starter/`, so the CLI depends on its recursive fallback.
+- Hermes `skills.write_approval` staging could become the review step for Dreaming proposals.
+- Add a license file to `aievolutionpl/company-brain` so the catalog entry can state one.

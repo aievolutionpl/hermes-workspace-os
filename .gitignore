@@ -13,3 +13,4 @@ auth.json*
 /private/
 /output/
 /.hermes/
+/dist/
