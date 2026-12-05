@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 SOURCE = Path(__file__).resolve().parent
 SKILL_ROOT = ".agents/skills"
 CLAUDE_ROOT = ".claude/skills"
@@ -26,6 +26,8 @@ SKILLS = (
     "workspace-codex-cli", "workspace-agent-cli", "workspace-continuity",
     "workspace-skill-scout", "workspace-grill", "workspace-knowledge", "workspace-company-brain",
     "workspace-restructure",
+    "workspace-humanizer", "workspace-improve", "workspace-ad-creative",
+    "workspace-social-content", "workspace-visual-qa", "workspace-router",
 )
 SKILL_FILES = ("SKILL.md", "LICENSE", "references/example.md")
 DIRECTORIES = ("projects", "output", "evidence", "reports", "learning", "local")
@@ -35,7 +37,7 @@ FILES = (
     "memory/FACTS.md", "templates/task.md", "templates/handoff.md", "templates/decision.md",
     "GUIDE.md", "SKILL_MAP.md", "memory/DECISIONS.md", "memory/ACTIVITY.json",
     "templates/activity.md", "templates/report.md", "templates/learning-proposal.md",
-    "tools/review.py", "tools/check.py", "tools/index.py", "templates/CONTEXT.md",
+    "tools/review.py", "tools/check.py", "tools/index.py", "tools/route.py", "ROUTER.md", "templates/CONTEXT.md",
     "examples/review-loop/activity.json", "examples/review-loop/evidence-a.md",
     "examples/review-loop/evidence-b.md", "examples/review-loop/evidence-c.md",
     "examples/community-garden/brief.md", "examples/community-garden/source-notes.md",

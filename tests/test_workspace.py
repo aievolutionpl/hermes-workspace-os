@@ -43,7 +43,7 @@ class StarterTests(unittest.TestCase):
                  if p.is_file() and ".git" not in p.relative_to(self.target).parts}
         self.assertEqual({line[2:] for line in preview.splitlines() if line.startswith("+ ")}, paths)
         self.assertEqual(paths, set(MANIFEST["FILES"]) | {MANIFEST["MANIFEST"]})
-        self.assertEqual(len(SKILLS), 27)
+        self.assertEqual(len(SKILLS), 33)
         for name in MANIFEST["DIRECTORIES"]:
             self.assertIn(f"directory: {name}/", preview)
             self.assertTrue((self.target / name).is_dir())
@@ -219,7 +219,7 @@ class StarterTests(unittest.TestCase):
                       (self.target / "projects" / "_index.md").read_text())
 
     def test_bundled_skills_pass_spec_check(self):
-        self.assertIn("27 skills", self.cli("check-skills"))
+        self.assertIn("33 skills", self.cli("check-skills"))
 
 
 if __name__ == "__main__":
