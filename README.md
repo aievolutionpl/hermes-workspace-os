@@ -6,12 +6,12 @@
 
 <p align="center">
   <b>Your agent forgets. This folder does not.</b><br>
-  A portable workspace with durable project memory, 33 skills and verified handoffs.<br>
+  A portable workspace with durable project memory, 36 skills and verified handoffs.<br>
   New chat. Same project. Works with the agent you already use.
 </p>
 
 <p align="center">
-  <img alt="33 skills" src="https://img.shields.io/badge/skills-33-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="36 skills" src="https://img.shields.io/badge/skills-36-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code, Cursor or plain chat" src="https://img.shields.io/badge/agents-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20Cursor%20·%20chat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -23,7 +23,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-should-the-agent-read">Read order</a> ·
   <a href="#automatic-skill-routing">Auto router</a> ·
-  <a href="#33-skills">Skills</a> ·
+  <a href="#36-skills">Skills</a> ·
   <a href="#company-brain">Company brain</a> ·
   <a href="#upgrading">Upgrading</a> ·
   <a href="SECURITY.md">Security</a>
@@ -37,16 +37,7 @@
 
 Instead of keeping knowledge only in the chat history, the agent writes information, decisions, tasks and results into one shared folder. That means you can switch AI tools without explaining the project again. It also ships ready skills and a router that points the agent to the right procedure for the job.
 
-### How to start
-
-1. Download the repository from GitHub.
-2. Create a workspace as shown in [Quick start](#quick-start).
-3. Open the new folder in your AI tool.
-4. Ask the agent to read `START_HERE.md` and begin.
-
-📂 **One folder, shared knowledge, less chaos and easier project continuity.**
-
-Free and open source, documented in English and Polish. It uses the AI tools you already have — a lightweight starter, not another model, cloud service or agent runtime.
+[Create a workspace](#quick-start) · [Try three example briefs](#three-briefs-to-try) · [Read the engineering audit](docs/audit-and-roadmap.md)
 
 <p align="center">
   <img src="assets/readme/architecture-en.svg" alt="Architecture: agents read AGENTS.md and find context, memory, skills, outputs and evidence in one shared folder" width="100%">
@@ -63,6 +54,14 @@ python3 workspace.py init ../my-agent-workspace --dry-run   # preview, no writes
 python3 workspace.py init ../my-agent-workspace             # add --claude for Claude Code
 python3 workspace.py doctor ../my-agent-workspace
 ```
+
+To check the router before connecting an agent, run this from the same directory:
+
+```bash
+python3 ../my-agent-workspace/tools/route.py "Diagnose a failing CI job"
+```
+
+The expected next skill is `workspace-ci-triage`. The command only prints the recommendation.
 
 **Needs:** Python 3.10+. Git for cloning and native skill discovery. No API keys, no packages, no network calls during setup.
 
@@ -145,7 +144,7 @@ Daily and weekly reports read a local activity journal. **Dreaming** looks for a
 
 ## Automatic skill routing
 
-No need to remember 33 skill names. For meaningful work the agent uses a local router to recommend the next skill and a short sequence.
+No need to remember 36 skill names. For meaningful work the agent uses a local router to recommend the next skill and a short sequence.
 
 ```bash
 # In the generated workspace:
@@ -162,10 +161,10 @@ python3 tools/route.py "Write a social media post" --json
 
 The router runs locally without a model, API or brief persistence. English and Polish keyword/phrase rules are advisory; ambiguous requests are resolved by the agent using intent and the skill map. It never installs or executes skills automatically. Load **one skill for the current stage**, not the whole library. See [ROUTER.md](starter/ROUTER.md).
 
-## 33 skills
+## 36 skills
 
 <p align="center">
-  <img src="assets/readme/skills-en.svg" alt="33 reusable skills grouped into creation, growth, project operations and agent learning" width="100%">
+  <img src="assets/readme/skills-en.svg" alt="36 reusable skills grouped into creation, growth, project operations and agent learning" width="100%">
 </p>
 
 Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](starter/SKILL_MAP.md). Every skill passes the Agent Skills spec check (`python3 workspace.py check-skills`) and its description says when to use it, so agents pick the right one.
@@ -178,12 +177,18 @@ Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](st
 | `workspace-step-beyond` | `workspace-meta-ads` | `workspace-verify` | `workspace-coordinate` |
 | `workspace-knowledge` | `workspace-seo` | `workspace-git-review` | `workspace-memory` |
 | `workspace-restructure` | `workspace-grill` | `workspace-handoff` | `workspace-report` |
-|  |  | `workspace-automation-plan` | `workspace-dreaming` |
-|  |  |  | `workspace-skill-scout` |
+| `workspace-ci-triage` | `workspace-campaign-measurement` | `workspace-automation-plan` | `workspace-dreaming` |
+|  |  | `workspace-backlog-triage` | `workspace-skill-scout` |
 | `workspace-humanizer` | `workspace-ad-creative` | `workspace-improve` | `workspace-router` |
 | `workspace-visual-qa` | `workspace-social-content` |  |  |
 
-**New skills:** Humanizer improves writing without changing facts; Improve audits and prioritizes changes; Ad Creative plans visual ads; Social Content creates posts; Visual QA inspects actual renders; Router recommends the next skill.
+### Three briefs to try
+
+| Give the agent this brief | What you should get back |
+| --- | --- |
+| “Compare campaign performance using this spend and signup export.” | Spend, signups and cost per signup by channel, plus the decision the figures support. [Worked example](starter/.agents/skills/workspace-campaign-measurement/references/example.md) |
+| “Diagnose a failing CI job. The fixture exists and tests pass in my IDE.” | The failed step, an explanation of the difference and the command to verify the fix. [Worked example](starter/.agents/skills/workspace-ci-triage/references/example.md) |
+| “Prioritize the backlog. We have two hours before tomorrow’s deadline.” | Task IDs in execution order, the blocking dependency and the item to defer. [Worked example](starter/.agents/skills/workspace-backlog-triage/references/example.md) |
 
 **Ready-made routes:** company-brain → marketing → reels → verify (client content) · company-brain → meta-ads → evidence (ad test) · design → build → verify (website) · seo → build → verify (search fix).
 

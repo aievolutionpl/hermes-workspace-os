@@ -28,8 +28,13 @@ JSON includes primary, next_skill, route, candidates, reason and advisory_only. 
 | Meta Ads for a known client | company-brain → meta-ads → ad-creative → visual-qa → verify → handoff |
 | Organic social post | social-content → humanizer → verify → handoff |
 | Improve a repository | improve → select the next skill after evidence and authorized scope |
+| Compare campaign performance | campaign-measurement → verify → handoff |
+| Diagnose a failing CI job | ci-triage → verify → handoff |
+| Prioritize the backlog | backlog-triage → handoff |
 | Humanize a draft | humanizer → verify |
 | Review a graphic | visual-qa → verify |
+
+Campaign measurement works from aggregate exports. Backlog triage works from existing task IDs. Both can run directly for client work because these steps need neither brand copy nor creative assets.
 
 Open one stage's instructions and relevant references, not all skills at once. Recheck the blocker after producing the stage output. Skip irrelevant stages: for example, no visual QA for a text-only ad plan. For simple one-shot drafts, project bookkeeping may be unnecessary.
 

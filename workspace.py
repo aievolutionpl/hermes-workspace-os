@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 SOURCE = Path(__file__).resolve().parent
 SKILL_ROOT = ".agents/skills"
 CLAUDE_ROOT = ".claude/skills"
@@ -25,7 +25,8 @@ SKILLS = (
     "workspace-seo", "workspace-build", "workspace-step-beyond",
     "workspace-codex-cli", "workspace-agent-cli", "workspace-continuity",
     "workspace-skill-scout", "workspace-grill", "workspace-knowledge", "workspace-company-brain",
-    "workspace-restructure",
+    "workspace-restructure", "workspace-ci-triage", "workspace-backlog-triage",
+    "workspace-campaign-measurement",
     "workspace-humanizer", "workspace-improve", "workspace-ad-creative",
     "workspace-social-content", "workspace-visual-qa", "workspace-router",
 )
@@ -150,14 +151,27 @@ def manifest_bytes(options, files):
 
 
 def read_manifest(target):
-    if not regular(target, MANIFEST):
+    if not no_links(target, MANIFEST):
+        raise ValueError(f"{MANIFEST} must be a regular file")
+    path = target / MANIFEST
+    if not path.exists():
         return None
+    if not path.is_file():
+        raise ValueError(f"{MANIFEST} must be a regular file")
     try:
-        data = json.loads((target / MANIFEST).read_bytes())
-        if not isinstance(data.get("files"), dict) or not isinstance(data.get("options"), dict):
+        data = json.loads(path.read_bytes())
+        if not isinstance(data, dict) or not isinstance(data.get("version"), str):
+            raise ValueError
+        files, options = data.get("files"), data.get("options")
+        if not isinstance(files, dict) or not isinstance(options, dict):
+            raise ValueError
+        if not all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value)
+                   for value in files.values()):
+            raise ValueError
+        if any(key in options and not isinstance(options[key], bool) for key in OPTIONS):
             raise ValueError
     except ValueError as exc:
-        raise ValueError(f"unreadable {MANIFEST}; fix or remove it and run upgrade again") from exc
+        raise ValueError(f"unreadable {MANIFEST}; restore or repair the manifest before upgrading") from exc
     return data
 
 

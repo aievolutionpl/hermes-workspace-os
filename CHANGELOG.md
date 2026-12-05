@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0
+
+- Three new skills cover campaign measurement, failing CI jobs and backlog priorities, with English and Polish router signals and worked examples.
+- The router surfaces an ambiguity when an unrelated skill ties both Meta Ads and Ad Creative.
+- The workspace walk skips ignored directories before descending into them. Invalid upgrade manifests now stop the CLI with a recovery message before any writes.
+
 ## 2.2.0
 
 - Read-only EN/PL skill router integrated into agent instructions, with explicit overrides, ambiguity fallback, client preflight and JSON output. No automatic external actions or skill installs.

@@ -1,5 +1,34 @@
 # Audit and implementation plan
 
+## Operations audit, 5 December 2026
+
+Scope: starter installation and upgrade, the local EN/PL router, the Markdown walk, and workflows for marketing, development and work planning. The starting revision was `1085089` (2.2.0). All 29 existing unit tests passed before the changes.
+
+| Finding at that revision | Change in 2.3.0 | Evidence to repeat |
+| --- | --- | --- |
+| “Assess campaign performance” and “Przeanalizuj wyniki kampanii” selected campaign planning. The measurement decision was missing. | Added campaign measurement with denominators, attribution windows, aggregate inputs and a worked cost-per-signup calculation. | Route either brief and open the [example](../starter/.agents/skills/workspace-campaign-measurement/references/example.md). |
+| “Diagnose a failing CI job” and “Ustal priorytety backlogu” returned `no_match`. | Added CI diagnosis and backlog triage. The first ends with a verifiable command. The second ranks existing task IDs against capacity and dependencies. | Run the [router tests](../tests/test_router.py) and compare the [CI](../starter/.agents/skills/workspace-ci-triage/references/example.md) and [backlog](../starter/.agents/skills/workspace-backlog-triage/references/example.md) examples. |
+| A tie across SEO, Meta Ads and Ad Creative silently selected Meta Ads. | Limited the special case to the two related skills. A third equally strong intent now yields `ambiguous`. | Route `SEO and Meta Ads ad creative`. Inspect the candidates before choosing. |
+| The Markdown walker filtered ignored paths after traversing them. | Prune ignored directory names during traversal. | On Python 3.12/Linux, a 2.2.0 workspace with a Claude mirror and 100 fictional packages under `node_modules/package-N/docs/` yielded the same 159 Markdown files before and after the change. Directory scans inside `node_modules` fell from 402 to zero. This count measures directory enumeration only. |
+| A malformed version manifest could raise a traceback or interpret a string option as a boolean. | Validate the recorded version, options and file hashes before planning any writes. | The [workspace tests](../tests/test_workspace.py) cover invalid manifests, a missing guide and an unchanged target on failure. |
+
+A local upgrade from an actual 2.2.0 workspace preserved an edited task board, retained the Gemini pointer and installed the new skills into both the canonical folder and the enabled Claude mirror. A second preview proposed zero additions or updates.
+
+### What informed the changes
+
+- Keep names and triggers distinct, and open the worked example on demand. [Agent Skills specification](https://agentskills.io/specification)
+- Use consistent campaign parameters when aggregate exports show missing attribution. [Google Analytics campaign URL guidance](https://support.google.com/analytics/answer/10917952)
+- Identify the particular job and failed step before proposing a fix. [GitHub Actions workflow logs](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs)
+- Track dependencies and owners against the existing task record. [GitHub Projects practices](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects)
+
+### Next investment
+
+1. Collect a small, anonymised set of actual Polish and English briefs with expected outcomes, including ties and tasks that need no skill. Evaluate changes on held-out examples before expanding keyword coverage. The regression cases in this repository measure known examples only.
+2. Trial the three workflows on representative inputs. Check that the campaign note reconciles to the export, another developer can verify the CI diagnosis, and a team member can pick the next unblocked task. Record where a human had to correct the output.
+3. Consider a read-only CSV importer only if those trials repeatedly require the same mapping from export columns. Keep provider-specific connectors optional, with a sample input and a documented contract.
+
+## Earlier audits
+
 ## Baseline: `4dcf7d6`
 
 - **Useful foundation:** the original public guide separated durable memory, skills, task context and verification. Keep those concepts.

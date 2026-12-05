@@ -36,6 +36,9 @@ Use the [router](ROUTER.md) for a meaningful task, then load one skill for the c
 | Advertising visuals / Grafiki reklamowe | `workspace-ad-creative` | Concepts, exact copy and render-ready prompts |
 | Organic posts / Posty i karuzele | `workspace-social-content` | Channel-specific copy and slide briefs |
 | Review rendered visuals / Kontrola grafik | `workspace-visual-qa` | Located findings, fixes and verdict |
+| Channel results / Wyniki kampanii | `workspace-campaign-measurement` | Comparable KPI totals, tracking gaps and a decision |
+| Failing build or test job / Awaria CI | `workspace-ci-triage` | Failed step, cause, verification command and runner status |
+| Competing tasks / Priorytety backlogu | `workspace-backlog-triage` | Ranked task IDs, dependencies and next action |
 | Choose next skill / Dobór skilla | `workspace-router` | One next skill and an advisory route |
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.

@@ -6,6 +6,7 @@ Exit 1 when a relative link, an @import or a contract input does not resolve. Si
 verdicts are reported, never fatal. Standard library only; reads files, never writes.
 Inspired by the walk test of Interpretable Context Methodology (arXiv:2603.16021).
 """
+import os
 from pathlib import Path
 import re
 import sys
@@ -24,10 +25,13 @@ VERDICT = re.compile(r"(pass|fail|blocked)\b", re.I)
 
 
 def markdown_files(root):
-    for path in sorted(root.rglob("*.md")):
-        rel = path.relative_to(root)
-        if not any(part in SKIP for part in rel.parts[:-1]) and not path.is_symlink():
-            yield path
+    for directory, dirs, names in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP)
+        for name in sorted(names):
+            if name.endswith(".md"):
+                path = Path(directory, name)
+                if not path.is_symlink() and path.is_file():
+                    yield path
 
 
 def resolves(base, target, root):
@@ -71,6 +75,8 @@ def check(root):
         if limit and raw.count("\n") > limit:
             sizes.append(f"{rel}: {raw.count(chr(10))} lines (aim for {limit}); routing files point, they don't hold content")
     for path in sorted(root.glob("evidence/*/verify.md")):
+        if any(part.is_symlink() for part in (path, path.parent, path.parent.parent)) or not path.is_file():
+            continue
         first = path.read_text(encoding="utf-8", errors="replace").strip().splitlines()[:1]
         match = VERDICT.match(first[0]) if first else None
         verdicts.append(f"{path.parent.name}: {first[0] if match else 'no verdict on line 1'}")
