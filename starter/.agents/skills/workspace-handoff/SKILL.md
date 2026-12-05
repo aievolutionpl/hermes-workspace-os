@@ -22,7 +22,7 @@ The next agent reads `ACTIVE_CONTEXT.md` and nothing else first. Make that enoug
    - exactly one next action, starting with a verb.
 3. If a stable fact or decision appeared, route it through `workspace-memory`. Do not paste it into the handoff.
 4. Add one entry to `memory/ACTIVITY.json` when the outcome is worth a weekly report.
-5. Cold-read test: open only `ACTIVE_CONTEXT.md` and its links. Could you start the next action without the chat? If not, fix the gap.
+5. Walk test: run `python3 tools/check.py` (every link and contract input must resolve), then open only `ACTIVE_CONTEXT.md` and its links. Could you state where things are, the task's status (from the `verify.md` verdict, not memory) and start the next action without the chat? If not, fix the gap.
 
 ## Anti-patterns
 

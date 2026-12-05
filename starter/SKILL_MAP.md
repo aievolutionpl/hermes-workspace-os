@@ -29,6 +29,7 @@ Load one skill for the current bottleneck. Names are also directory names in `.a
 | New session or agent / Nowa sesja lub agent | `workspace-continuity` | Clear owner, evidence and next action |
 | Missing a skill / Brakuje skilla | `workspace-skill-scout` | One vetted catalog skill, trialled on fictional data |
 | Risky plan / Ryzykowny plan | `workspace-grill` | Answered questions, tracked gaps, clear done state |
+| Messy existing folder / Bałagan w istniejącym folderze | `workspace-restructure` | Approved move map, migrated files, passing walk test |
 | Scattered notes / Rozrzucone notatki | `workspace-knowledge` | Linked, sourced notes and an index |
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.

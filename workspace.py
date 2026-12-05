@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 SOURCE = Path(__file__).resolve().parent
 SKILL_ROOT = ".agents/skills"
 CLAUDE_ROOT = ".claude/skills"
@@ -25,6 +25,7 @@ SKILLS = (
     "workspace-seo", "workspace-build", "workspace-step-beyond",
     "workspace-codex-cli", "workspace-agent-cli", "workspace-continuity",
     "workspace-skill-scout", "workspace-grill", "workspace-knowledge", "workspace-company-brain",
+    "workspace-restructure",
 )
 SKILL_FILES = ("SKILL.md", "LICENSE", "references/example.md")
 DIRECTORIES = ("projects", "output", "evidence", "reports", "learning", "local")
@@ -34,7 +35,8 @@ FILES = (
     "memory/FACTS.md", "templates/task.md", "templates/handoff.md", "templates/decision.md",
     "GUIDE.md", "SKILL_MAP.md", "memory/DECISIONS.md", "memory/ACTIVITY.json",
     "templates/activity.md", "templates/report.md", "templates/learning-proposal.md",
-    "tools/review.py", "examples/review-loop/activity.json", "examples/review-loop/evidence-a.md",
+    "tools/review.py", "tools/check.py", "tools/index.py", "templates/CONTEXT.md",
+    "examples/review-loop/activity.json", "examples/review-loop/evidence-a.md",
     "examples/review-loop/evidence-b.md", "examples/review-loop/evidence-c.md",
     "examples/community-garden/brief.md", "examples/community-garden/source-notes.md",
     "examples/community-garden/expected-handoff.md",
@@ -43,6 +45,7 @@ FILES = (
 OPTIONAL_AFTER_INIT = {
     "ACTIVE_CONTEXT.md", "TASKS.md", "memory/FACTS.md", "memory/DECISIONS.md", "memory/ACTIVITY.json",
 }
+OPTIONS = ("claude", "gemini", "track_memory")
 ALLOWLIST_MARK = "# @@SKILL_ALLOWLIST@@"
 LOCAL_STATE = re.compile(r"# >>> local-state\n.*?# <<< local-state\n", re.S)
 TRIGGER = re.compile(r"\bUse (?:when|before|after|for|at)\b", re.I)
@@ -129,6 +132,8 @@ def rendered(options):
     """Every file the workspace should contain for these options, as bytes."""
     files = payloads()
     files[".gitignore"] = render_gitignore(files[".gitignore"], options.get("track_memory", False))
+    if options.get("gemini"):
+        files["GEMINI.md"] = b"@./AGENTS.md\n"  # one-line pointer, never a second copy
     if options.get("claude"):
         for name in SKILLS:
             for file in SKILL_FILES:
@@ -191,6 +196,7 @@ def init(raw, dry_run, no_git, options):
     files = rendered(options)
     if dry_run:
         flags = [label for label, on in (("no Git", no_git), ("Claude Code mirror", options["claude"]),
+                                         ("Gemini pointer", options["gemini"]),
                                          ("memory tracked in Git", options["track_memory"])) if on]
         print(f"Preview only: {target}" + (f" ({', '.join(flags)})" if flags else " (will also run local git init)"))
         for name in DIRECTORIES:
@@ -221,8 +227,7 @@ def upgrade(raw, dry_run, requested):
     manifest = read_manifest(target)
     recorded = manifest["files"] if manifest else legacy_hashes()
     options = dict(manifest["options"]) if manifest else {}
-    options = {"claude": bool(options.get("claude")) or requested["claude"],
-               "track_memory": bool(options.get("track_memory")) or requested["track_memory"]}
+    options = {key: bool(options.get(key)) or requested[key] for key in OPTIONS}
     files = rendered(options)
     plan = {"add": [], "update": [], "keep": [], "conflict": [], "skip": []}
     for name, data in sorted(files.items()):
@@ -346,6 +351,15 @@ def scan_secrets(target):
     return found
 
 
+def walk_problems(target):
+    """Broken links and contract inputs, using the shipped (trusted) copy of tools/check.py."""
+    if not regular(SOURCE / "starter", "tools/check.py"):
+        return []
+    import runpy
+    broken, sizes, _ = runpy.run_path(str(SOURCE / "starter" / "tools" / "check.py"))["check"](target)
+    return [f"walk test: {row}" for row in broken + sizes]
+
+
 def doctor(raw, no_git):
     target = raw.expanduser().resolve()
     manifest = read_manifest(target)
@@ -377,6 +391,8 @@ def doctor(raw, no_git):
         warnings.append(f"legacy copies in {LEGACY_ROOT}/workspace-*/; remove them after upgrading")
     if (target / STATE / "incoming").is_dir() and any((target / STATE / "incoming").rglob("*")):
         warnings.append(f"unmerged upgrade files in {STATE}/incoming/")
+    for row in walk_problems(target):
+        warnings.append(row)
     for hit in scan_secrets(target):
         errors.append(f"possible secret, move it out of the workspace: {hit}")
     if not no_git:
@@ -434,14 +450,15 @@ def main():
     for sub in (create, update):
         sub.add_argument("--dry-run", action="store_true", help="preview changes; no writes")
         sub.add_argument("--claude", action="store_true", help=f"also mirror skills into {CLAUDE_ROOT}/ for Claude Code")
+        sub.add_argument("--gemini", action="store_true", help="also add GEMINI.md, a one-line pointer to AGENTS.md")
         sub.add_argument("--track-memory", action="store_true",
                          help="let Git track the board, context, memory and evidence (private repos only)")
     args = parser.parse_args()
     try:
         if args.command == "init":
-            init(args.target, args.dry_run, args.no_git, {"claude": args.claude, "track_memory": args.track_memory})
+            init(args.target, args.dry_run, args.no_git, {key: getattr(args, key) for key in OPTIONS})
         elif args.command == "upgrade":
-            upgrade(args.target, args.dry_run, {"claude": args.claude, "track_memory": args.track_memory})
+            upgrade(args.target, args.dry_run, {key: getattr(args, key) for key in OPTIONS})
         elif args.command == "doctor":
             doctor(args.target, args.no_git)
         elif args.command == "check-skills":

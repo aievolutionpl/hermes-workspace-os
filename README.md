@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="26 skills" src="https://img.shields.io/badge/skills-26-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="27 skills" src="https://img.shields.io/badge/skills-27-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code, Cursor or plain chat" src="https://img.shields.io/badge/agents-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20Cursor%20·%20chat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -21,7 +21,7 @@
   <a href="README.pl.md">Po polsku</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-should-the-agent-read">Read order</a> ·
-  <a href="#26-skills">Skills</a> ·
+  <a href="#27-skills">Skills</a> ·
   <a href="#company-brain">Company brain</a> ·
   <a href="#upgrading">Upgrading</a> ·
   <a href="SECURITY.md">Security</a>
@@ -54,6 +54,7 @@ python3 workspace.py doctor ../my-agent-workspace
 | Option | Does |
 | --- | --- |
 | `--claude` | Also copies the skills into `.claude/skills/`, where Claude Code looks for them |
+| `--gemini` | Adds `GEMINI.md`, a one-line pointer to `AGENTS.md` for Gemini CLI |
 | `--track-memory` | Lets Git track the task board, context, memory and evidence. Use it only for a private repository |
 | `--no-git` | Plain folder without `git init` |
 
@@ -111,7 +112,7 @@ flowchart LR
 
 Daily and weekly reports read a local journal. **Dreaming** spots lessons repeated across different tasks and proposes one change. It never rewrites memory or skills by itself. Commands and demo data: [GUIDE](starter/GUIDE.md).
 
-## 26 skills
+## 27 skills
 
 <p align="center">
   <img src="assets/skills-stack.webp" alt="Skills, stacked: built-in skills at the core, linked upstream skills around them" width="80%">
@@ -126,7 +127,7 @@ Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](st
 | `workspace-docs` | `workspace-reels` | `workspace-research` | `workspace-continuity` |
 | `workspace-step-beyond` | `workspace-meta-ads` | `workspace-verify` | `workspace-coordinate` |
 | `workspace-knowledge` | `workspace-seo` | `workspace-git-review` | `workspace-memory` |
-|  | `workspace-grill` | `workspace-handoff` | `workspace-report` |
+| `workspace-restructure` | `workspace-grill` | `workspace-handoff` | `workspace-report` |
 |  |  | `workspace-automation-plan` | `workspace-dreaming` |
 |  |  |  | `workspace-skill-scout` |
 
@@ -144,6 +145,17 @@ Agents write generic or invented copy when they don't know the business. `worksp
 - `memory/FACTS.md` keeps one pointer line per client, never a second copy of the facts.
 
 The CLI is optional and installed by you. Without it the skill runs in manual mode with the same file contract. Client folders stay Git-ignored.
+
+## Folders that tell the agent what to load
+
+Borrowed from [Interpretable Context Methodology](https://arxiv.org/abs/2603.16021) and its [icm-architect](https://github.com/RinDig/icm-architect) skill: let the folder structure do the orchestration.
+
+- **Project contracts.** A repeating project gets `projects/<id>/CONTEXT.md`: exact inputs (this run vs every run), a *Do NOT load* line, the process, outputs and the check. The agent loads that and nothing else.
+- **Factory vs product.** Stable material (voice, rules, brand) lives in `projects/<id>/reference/`; each run's work lands in `output/<task-id>/`.
+- **Status on disk.** Line 1 of `evidence/<task-id>/verify.md` is the verdict: `pass`, `fail: <why>` or `blocked: <why>`. A fail stops the work there.
+- **Walk test.** `python3 tools/check.py` checks every relative link and contract input, flags routing files that grew too big and lists task verdicts. `doctor` runs it too.
+- **Generated indexes.** `python3 tools/index.py <folder>` writes `_index.md` from the notes' own titles, descriptions and status.
+- **Restructure.** `workspace-restructure` turns a messy folder into this layout: inventory, classify, find referrers, approved move map, copy-verify-remove.
 
 ## Memory that survives a new chat
 

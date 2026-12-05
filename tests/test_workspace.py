@@ -43,7 +43,7 @@ class StarterTests(unittest.TestCase):
                  if p.is_file() and ".git" not in p.relative_to(self.target).parts}
         self.assertEqual({line[2:] for line in preview.splitlines() if line.startswith("+ ")}, paths)
         self.assertEqual(paths, set(MANIFEST["FILES"]) | {MANIFEST["MANIFEST"]})
-        self.assertEqual(len(SKILLS), 26)
+        self.assertEqual(len(SKILLS), 27)
         for name in MANIFEST["DIRECTORIES"]:
             self.assertIn(f"directory: {name}/", preview)
             self.assertTrue((self.target / name).is_dir())
@@ -177,8 +177,40 @@ class StarterTests(unittest.TestCase):
         skill.write_text(skill.read_text().replace("name: workspace-seo", "name: Workspace_SEO"))
         self.assertIn("workspace-seo: name", self.cli("doctor", self.target, ok=False))
 
+    def test_gemini_pointer_and_upgrade_adds_it(self):
+        self.cli("init", self.target)
+        self.assertFalse((self.target / "GEMINI.md").exists())
+        self.assertIn("+ add: GEMINI.md", self.cli("upgrade", self.target, "--gemini"))
+        self.assertEqual((self.target / "GEMINI.md").read_text(), "@./AGENTS.md\n")
+        self.assertNotIn("GEMINI.md", self.cli("upgrade", self.target, "--dry-run"))
+
+    def test_walk_check_and_index_tools(self):
+        self.cli("init", self.target)
+        tool = self.target / "tools" / "check.py"
+        self.assertIn("every link and contract input resolves", self.cli(script=tool))
+        project = self.target / "projects" / "acme"
+        (project / "notes").mkdir(parents=True)
+        (project / "CONTEXT.md").write_text(
+            "# acme - weekly posts\nstatus: active\n\n## Inputs\n"
+            "- Working (this run): `projects/acme/brief.md`\n"
+            "- Reference (every run): `projects/acme/reference/voice.md`\n", encoding="utf-8")
+        (project / "notes" / "a.md").write_text("---\ndescription: Pricing\n---\n# Price list\n[x](gone.md)\n",
+                                                encoding="utf-8")
+        (self.target / "evidence" / "T-1").mkdir(parents=True)
+        (self.target / "evidence" / "T-1" / "verify.md").write_text("fail: CTA missing\n", encoding="utf-8")
+        out = self.cli(script=tool, ok=False)
+        self.assertIn("input projects/acme/reference/voice.md", out)
+        self.assertNotIn("brief.md", out)  # this run's input may not exist yet
+        self.assertIn("link gone.md", out)
+        self.assertIn("T-1: fail: CTA missing", out)
+        self.assertIn("walk test:", self.cli("doctor", self.target))
+        self.cli("projects/acme/notes", "projects", script=self.target / "tools" / "index.py")
+        self.assertIn("- [Price list](a.md) - Pricing", (project / "notes" / "_index.md").read_text())
+        self.assertIn("(acme/CONTEXT.md) - acme - weekly posts (active)",
+                      (self.target / "projects" / "_index.md").read_text())
+
     def test_bundled_skills_pass_spec_check(self):
-        self.assertIn("26 skills", self.cli("check-skills"))
+        self.assertIn("27 skills", self.cli("check-skills"))
 
 
 if __name__ == "__main__":
