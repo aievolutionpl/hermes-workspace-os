@@ -1,6 +1,7 @@
 import re
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -17,6 +18,16 @@ ROOT_FILES = {
     "tests/test_public_tree.py", "tests/test_workspace.py", "tests/test_review.py",
     "assets/workspace-banner.webp", "assets/workspace-map.webp", "assets/first-task-flow.webp",
     "assets/workspace-anatomy.webp", "assets/skills-stack.webp",
+    "assets/readme/hero-en.svg",
+    "assets/readme/architecture-en.svg",
+    "assets/readme/work-loop-en.svg",
+    "assets/readme/skills-en.svg",
+    "assets/readme/memory-en.svg",
+    "assets/readme/hero-pl.svg",
+    "assets/readme/architecture-pl.svg",
+    "assets/readme/work-loop-pl.svg",
+    "assets/readme/skills-pl.svg",
+    "assets/readme/memory-pl.svg",
 }
 
 
@@ -42,6 +53,25 @@ class PublicTreeTests(unittest.TestCase):
                 with self.subTest(file=src.relative_to(ROOT), target=ref):
                     dest = (src.parent / unquote(url.path)).resolve()
                     self.assertTrue(dest.is_relative_to(ROOT) and dest.exists())
+
+    def test_readme_visual_assets(self):
+        svg_ns = "{http://www.w3.org/2000/svg}"
+        referenced = set()
+        for doc, lang in (("README.md", "en"), ("README.pl.md", "pl")):
+            text = (ROOT / doc).read_text(encoding="utf-8")
+            images = re.findall(r'<img src="(assets/readme/[^"]+\.svg)" alt="([^"]+)"', text)
+            self.assertEqual(len(images), 5, doc)
+            for path, alt in images:
+                with self.subTest(doc=doc, path=path):
+                    self.assertTrue(path.endswith(f"-{lang}.svg"))
+                    self.assertIn(path, ROOT_FILES)
+                    self.assertTrue(alt.strip())
+                    root = ET.parse(ROOT / path).getroot()
+                    self.assertEqual(root.tag, svg_ns + "svg")
+                    self.assertTrue(root.get("viewBox"))
+                    self.assertTrue(root.findtext(svg_ns + "title"))
+                    referenced.add(path)
+        self.assertEqual(referenced, {p for p in ROOT_FILES if p.endswith(".svg")})
 
     def test_skill_names_and_attribution(self):
         for name in SKILLS:
