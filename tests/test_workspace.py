@@ -204,7 +204,16 @@ class StarterTests(unittest.TestCase):
         self.assertIn("link gone.md", out)
         self.assertIn("T-1: fail: CTA missing", out)
         self.assertIn("walk test:", self.cli("doctor", self.target))
-        self.cli("projects/acme/notes", "projects", script=self.target / "tools" / "index.py")
+        (project / "notes" / "Status only.md").write_text("---\nstatus: active\n---\n# Solo\n", encoding="utf-8")
+        victim = self.home / "auth.json"
+        (self.target / "projects" / "_index.md").symlink_to(victim)
+        out = self.cli("projects/acme/notes", "projects", script=self.target / "tools" / "index.py")
+        self.assertIn("refusing to replace", out)
+        self.assertEqual(victim.read_text(), "synthetic private sentinel")
+        (self.target / "projects" / "_index.md").unlink()
+        self.cli("projects", script=self.target / "tools" / "index.py")
+        notes_index = (project / "notes" / "_index.md").read_text()
+        self.assertIn("- [Solo](Status%20only.md) (active)", notes_index)
         self.assertIn("- [Price list](a.md) - Pricing", (project / "notes" / "_index.md").read_text())
         self.assertIn("(acme/CONTEXT.md) - acme - weekly posts (active)",
                       (self.target / "projects" / "_index.md").read_text())
