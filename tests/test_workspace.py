@@ -48,7 +48,7 @@ class StarterTests(unittest.TestCase):
             self.assertIn(f"directory: {name}/", preview)
             self.assertTrue((self.target / name).is_dir())
         self.assertEqual({p.parent.name for p in self.target.glob(".agents/skills/*/SKILL.md")}, SKILLS)
-        self.assertEqual(self.git("rev-parse", "--show-toplevel").strip(), str(self.target))
+        self.assertEqual(Path(self.git("rev-parse", "--show-toplevel").strip()).resolve(), self.target.resolve())
         self.assertEqual(self.git("remote"), "")
         self.assertFalse((self.target / "auth.json").exists())
         self.assertEqual((self.home / "auth.json").read_text(), "synthetic private sentinel")
