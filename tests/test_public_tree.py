@@ -1,6 +1,7 @@
 import re
 import subprocess
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -52,6 +53,25 @@ class PublicTreeTests(unittest.TestCase):
                 with self.subTest(file=src.relative_to(ROOT), target=ref):
                     dest = (src.parent / unquote(url.path)).resolve()
                     self.assertTrue(dest.is_relative_to(ROOT) and dest.exists())
+
+    def test_readme_visual_assets(self):
+        svg_ns = "{http://www.w3.org/2000/svg}"
+        referenced = set()
+        for doc, lang in (("README.md", "en"), ("README.pl.md", "pl")):
+            text = (ROOT / doc).read_text(encoding="utf-8")
+            images = re.findall(r'<img src="(assets/readme/[^"]+\.svg)" alt="([^"]+)"', text)
+            self.assertEqual(len(images), 5, doc)
+            for path, alt in images:
+                with self.subTest(doc=doc, path=path):
+                    self.assertTrue(path.endswith(f"-{lang}.svg"))
+                    self.assertIn(path, ROOT_FILES)
+                    self.assertTrue(alt.strip())
+                    root = ET.parse(ROOT / path).getroot()
+                    self.assertEqual(root.tag, svg_ns + "svg")
+                    self.assertTrue(root.get("viewBox"))
+                    self.assertTrue(root.findtext(svg_ns + "title"))
+                    referenced.add(path)
+        self.assertEqual(referenced, {p for p in ROOT_FILES if p.endswith(".svg")})
 
     def test_skill_names_and_attribution(self):
         for name in SKILLS:
