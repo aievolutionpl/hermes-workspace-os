@@ -10,8 +10,10 @@ Nie wskazuj istniejącego projektu ani katalogu konfiguracji agenta. Instalator 
 
 ## 2. Pick a connection / Wybierz tryb
 
-- **Hermes:** open the generated Git workspace, read [START_HERE](START_HERE.md), review `.hermes/skills/` and only then run `hermes skills trust` if you want native discovery. Manual reading works without trust.
-- **Codex, Claude Code, Cursor, or another file-capable assistant:** open the generated folder in your tool and paste the prompt below. The agent reads the named Markdown file directly. No automatic integration or configuration write is assumed.
+- **Hermes:** open the generated Git workspace, read [START_HERE](START_HERE.md), review `.agents/skills/` and only then run `hermes skills trust` if you want native discovery. Manual reading works without trust.
+- **Codex, Cursor, OpenCode or Copilot:** open the generated folder. They read `AGENTS.md` and discover `.agents/skills/` natively.
+- **Claude Code:** create the workspace with `--claude` (or run `python3 workspace.py upgrade <folder> --claude`) so skills are mirrored into `.claude/skills/`; `CLAUDE.md` imports `AGENTS.md`.
+- **Any other file-capable assistant:** open the folder and paste the prompt below. The agent reads the named Markdown file directly. No automatic integration or configuration write is assumed.
 - **Chat only:** in the starter checkout run `python3 workspace.py bootstrap --skill workspace-reels` (replace the name using [the map](SKILL_MAP.md)). Paste the printed instructions and your authorized brief into the chat. Ask for filename-labelled outputs; save them yourself. Do not upload `local/`, secrets, or customer data.
 
 > Open START_HERE.md in this project, then read ACTIVE_CONTEXT.md, TASKS.md and SKILL_MAP.md. Tell me which skill matches the task and open only its SKILL.md and any relevant reference. Work in the project folder only. If the workspace has not been created, show me the exact new path and preview before creating it. If you cannot read or write files, say so and return drafts labelled with intended filenames. Do not touch my agent profile or publish anything.

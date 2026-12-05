@@ -1,6 +1,6 @@
 # Upstream skill catalog / Katalog zewnętrznych skilli
 
-Links only: nothing here is bundled, installed, run, or implied to be interoperable with your Hermes setup. Browse a pinned `SKILL.md` and its companion files before granting it access. License notes describe the linked source, not a grant from Workspace OS.
+Links only: nothing here is bundled, installed, run, or implied to be interoperable with your agent setup. Browse a pinned `SKILL.md` and its companion files before granting it access. License notes describe the linked source, not a grant from Workspace OS.
 
 To katalog linków: starter niczego stąd nie instaluje ani nie uruchamia. Zacznij od mapy skilli w workspace. Z tej listy wybierz **jedno** brakujące narzędzie, przejrzyj pliki pomocnicze i uprawnienia, a pierwszą próbę wykonaj na fikcyjnych danych.
 
@@ -121,4 +121,5 @@ Skille, których naprawdę używamy obok Hermesa — sprawdzone na GitHubie, z l
 ### Brand & design / Marka i design
 - **[Brand style guide](https://github.com/rampstackco/claude-skills/blob/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/brand-style-guide/SKILL.md)** — Write a usable brand guide / Księga marki w praktyce. [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills) · [MIT](https://github.com/rampstackco/claude-skills/blob/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/LICENSE).
 - **[Agent design taste](https://github.com/aievolutionpl/agent-design-taste/blob/1ca7019941d76dfebcd2ec9508c6854a2722b8a3/SKILL.md)** — Anti-slop rules for agent-built UI / Zasady przeciw „AI-slopowi” w UI. [aievolutionpl/agent-design-taste](https://github.com/aievolutionpl/agent-design-taste) · [MIT](https://github.com/aievolutionpl/agent-design-taste/blob/1ca7019941d76dfebcd2ec9508c6854a2722b8a3/LICENSE).
+- **[Company Brain Builder](https://github.com/aievolutionpl/company-brain/blob/8c0969da3326b78622cb3ecad2a547d6bdf86fe1/SKILL.md)** — Turn a company website into a source-backed brain and agent pack (facts, approved claims, brand tokens, competitors) / Baza wiedzy o firmie klienta ze źródłami. [aievolutionpl/company-brain](https://github.com/aievolutionpl/company-brain) · no license file at this commit; needs `pip install` of its CLI (Pillow, CairoSVG) and network access for capture. Start with `workspace-company-brain`, which defines where the brain lives in this workspace.
 - **[Step Beyond (full)](https://github.com/aievolutionpl/step-beyond/blob/8f9dd8ef4d47d9523c39f101406bc448addd91bf/skills/step-beyond/SKILL.md)** — The full version of workspace-step-beyond / Pełna wersja Step Beyond. [aievolutionpl/step-beyond](https://github.com/aievolutionpl/step-beyond) · [MIT](https://github.com/aievolutionpl/step-beyond/blob/8f9dd8ef4d47d9523c39f101406bc448addd91bf/LICENSE).

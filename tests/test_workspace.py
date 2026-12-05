@@ -1,3 +1,4 @@
+import json
 import os
 import runpy
 import shutil
@@ -41,13 +42,13 @@ class StarterTests(unittest.TestCase):
         paths = {p.relative_to(self.target).as_posix() for p in self.target.rglob("*")
                  if p.is_file() and ".git" not in p.relative_to(self.target).parts}
         self.assertEqual({line[2:] for line in preview.splitlines() if line.startswith("+ ")}, paths)
-        self.assertEqual(paths, set(MANIFEST["FILES"]))
-        self.assertEqual(len(SKILLS), 25)
+        self.assertEqual(paths, set(MANIFEST["FILES"]) | {MANIFEST["MANIFEST"]})
+        self.assertEqual(len(SKILLS), 26)
         for name in MANIFEST["DIRECTORIES"]:
             self.assertIn(f"directory: {name}/", preview)
             self.assertTrue((self.target / name).is_dir())
-        self.assertEqual({p.parent.name for p in self.target.glob(".hermes/skills/*/SKILL.md")}, SKILLS)
-        self.assertEqual(self.git("rev-parse", "--show-toplevel").strip(), str(self.target))
+        self.assertEqual({p.parent.name for p in self.target.glob(".agents/skills/*/SKILL.md")}, SKILLS)
+        self.assertEqual(Path(self.git("rev-parse", "--show-toplevel").strip()).resolve(), self.target.resolve())
         self.assertEqual(self.git("remote"), "")
         self.assertFalse((self.target / "auth.json").exists())
         self.assertEqual((self.home / "auth.json").read_text(), "synthetic private sentinel")
@@ -87,7 +88,9 @@ class StarterTests(unittest.TestCase):
         names = ["local/private.md", "projects/personal.md", "output/report.md", "memory/FACTS.md",
                  "evidence/check.md", "reports/week.md", "learning/proposal.md", "memory/ACTIVITY.json",
                  "TASKS.md", "ACTIVE_CONTEXT.md", ".env", "nested/auth.json", "AGENTS.override.md",
-                 ".hermes/skills/private/SKILL.md", "nested/.hermes/config.yaml"]
+                 ".hermes/skills/private/SKILL.md", "nested/.hermes/config.yaml",
+                 ".agents/skills/private/SKILL.md", ".claude/settings.local.json", "CLAUDE.local.md",
+                 ".workspace/incoming/GUIDE.md"]
         for name in names:
             p = self.target / name
             p.parent.mkdir(parents=True, exist_ok=True)
@@ -96,7 +99,9 @@ class StarterTests(unittest.TestCase):
         visible = self.git("ls-files", "--others", "--exclude-standard").splitlines()
         self.assertIn("START_HERE.md", visible)
         for name in SKILLS:
-            self.assertIn(f".hermes/skills/{name}/SKILL.md", visible)
+            self.assertIn(f".agents/skills/{name}/SKILL.md", visible)
+        for name in ("AGENTS.md", "CLAUDE.md", ".workspace/manifest.json"):
+            self.assertIn(name, visible)
 
     def test_refuses_hermes_home_even_through_alias(self):
         alias = self.base / "alias"
@@ -118,6 +123,62 @@ class StarterTests(unittest.TestCase):
         second = self.base / "other-workspace"
         self.assertIn("regular shipped file", self.cli("init", second, script=clone / CLI.name, ok=False))
         self.assertFalse(second.exists())
+
+    def test_claude_mirror_and_tracked_memory(self):
+        self.cli("init", self.target, "--claude", "--track-memory")
+        for name in SKILLS:
+            a = self.target / ".agents/skills" / name / "SKILL.md"
+            self.assertEqual(a.read_bytes(), (self.target / ".claude/skills" / name / "SKILL.md").read_bytes())
+        (self.target / "TASKS.md").write_text("tracked", encoding="utf-8")
+        self.assertNotIn("TASKS.md", self.git("ls-files", "--ignored", "--others", "--exclude-standard"))
+        self.assertIn(".claude/skills/workspace-verify/SKILL.md",
+                      self.git("ls-files", "--others", "--exclude-standard"))
+        self.cli("doctor", self.target)
+
+    def test_upgrade_keeps_user_edits(self):
+        self.cli("init", self.target)
+        board, guide = self.target / "TASKS.md", self.target / "GUIDE.md"
+        board.write_text("my private task", encoding="utf-8")
+        guide.write_text("my own guide", encoding="utf-8")
+        (self.target / "AGENTS.md").unlink()
+        # Simulate an older release: START_HERE.md is untouched but out of date.
+        (self.target / "START_HERE.md").write_text("old", encoding="utf-8")
+        manifest = self.target / MANIFEST["MANIFEST"]
+        data = json.loads(manifest.read_text())
+        data["version"], data["files"]["START_HERE.md"] = "1.9.0", MANIFEST["digest"](b"old")
+        manifest.write_text(json.dumps(data))
+        preview = self.cli("upgrade", self.target, "--dry-run")
+        self.assertIn("+ add: AGENTS.md", preview)
+        self.assertIn("~ update: START_HERE.md", preview)
+        self.assertIn("changed locally, kept: GUIDE.md", preview)
+        self.assertFalse((self.target / "AGENTS.md").exists())
+        victim = self.home / "auth.json"
+        (self.target / "START_HERE.md.tmp-workspace").symlink_to(victim)
+        self.cli("upgrade", self.target)
+        self.assertEqual(victim.read_text(), "synthetic private sentinel")
+        self.assertEqual(board.read_text(), "my private task")
+        self.assertEqual(guide.read_text(), "my own guide")
+        self.assertTrue((self.target / ".workspace/incoming/GUIDE.md").is_file())
+        self.assertEqual((self.target / "START_HERE.md").read_bytes(),
+                         (ROOT / "starter/START_HERE.md").read_bytes())
+        again = self.cli("upgrade", self.target, "--dry-run")
+        self.assertNotIn("update:", again)
+        self.assertNotIn("add:", again)
+
+    def test_doctor_flags_secrets_and_bad_skills(self):
+        self.cli("init", self.target)
+        leak = self.target / "projects" / "notes.md"
+        leak.write_text("key: sk-ant-" + "a" * 30, encoding="utf-8")
+        out = self.cli("doctor", self.target, ok=False)
+        self.assertIn("projects/notes.md", out)
+        self.assertNotIn("a" * 30, out)
+        leak.unlink()
+        skill = self.target / ".agents/skills/workspace-seo/SKILL.md"
+        skill.write_text(skill.read_text().replace("name: workspace-seo", "name: Workspace_SEO"))
+        self.assertIn("workspace-seo: name", self.cli("doctor", self.target, ok=False))
+
+    def test_bundled_skills_pass_spec_check(self):
+        self.assertIn("26 skills", self.cli("check-skills"))
 
 
 if __name__ == "__main__":

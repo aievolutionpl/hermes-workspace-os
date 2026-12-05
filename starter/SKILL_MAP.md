@@ -1,6 +1,6 @@
 # Skill map / Mapa skilli
 
-Load one skill for the current bottleneck. Names are also directory names in `.hermes/skills/`. / Dobierz jeden skill do miejsca, w którym utknęła praca.
+Load one skill for the current bottleneck. Names are also directory names in `.agents/skills/` (and `.claude/skills/` when created with `--claude`). / Dobierz jeden skill do miejsca, w którym utknęła praca.
 
 | Situation / Sytuacja | Skill | What it leaves behind / Wynik |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Load one skill for the current bottleneck. Names are also directory names in `.h
 | Visual direction / Kierunek wizualny | `workspace-design` | Design spec and review checklist |
 | Campaign or offer / Kampania lub oferta | `workspace-marketing` | Message map, channel plan and success measures |
 | Vertical clips / Rolki | `workspace-reels` | Timed script, shot list, captions and export checks |
+| Real client, branded work / Praca dla prawdziwej firmy | `workspace-company-brain` | Source-backed client facts, approved claims and brand tokens |
 | Facebook and Instagram ads / Reklamy Meta | `workspace-meta-ads` | Creative variants, measurement and launch checklist; no spend |
 | Search visibility / Widoczność w wyszukiwarkach | `workspace-seo` | Evidence-led findings and a prioritized backlog |
 | Working feature / Działająca funkcja | `workspace-build` | Small implementation and reproducible checks |
@@ -32,6 +33,6 @@ Load one skill for the current bottleneck. Names are also directory names in `.h
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.
 
-**Production routes / Ścieżki produkcyjne:** design → build → verify for a site; marketing → reels → verify for organic video; marketing → Meta Ads → evidence for an ad experiment; SEO → build → verify for a search fix. Step Beyond is optional and comes after the primary deliverable.
+**Production routes / Ścieżki produkcyjne:** company-brain → marketing → reels → verify for client content; company-brain → Meta Ads → evidence for a client ad test; design → build → verify for a site; marketing → reels → verify for organic video; marketing → Meta Ads → evidence for an ad experiment; SEO → build → verify for a search fix. Step Beyond is optional and comes after the primary deliverable.
 
 For extra skills, browse the [pinned upstream catalog](SKILL_CATALOG.md). Inspect exact files, prerequisites and permissions before installing anything. Read [how to connect your agent](BOOTSTRAP.md) for a native or manual entry point.
