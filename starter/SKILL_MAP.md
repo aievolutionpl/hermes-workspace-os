@@ -1,6 +1,6 @@
 # Skill map / Mapa skilli
 
-Load one skill for the current bottleneck. Names are also directory names in `.agents/skills/` (and `.claude/skills/` when created with `--claude`). / Dobierz jeden skill do miejsca, w którym utknęła praca.
+Use the [router](ROUTER.md) for a meaningful task, then load one skill for the current bottleneck. Names are also directory names in `.agents/skills/` (and `.claude/skills/` when created with `--claude`). / Dobierz jeden skill do miejsca, w którym utknęła praca.
 
 | Situation / Sytuacja | Skill | What it leaves behind / Wynik |
 | --- | --- | --- |
@@ -31,6 +31,12 @@ Load one skill for the current bottleneck. Names are also directory names in `.a
 | Risky plan / Ryzykowny plan | `workspace-grill` | Answered questions, tracked gaps, clear done state |
 | Messy existing folder / Bałagan w istniejącym folderze | `workspace-restructure` | Approved move map, migrated files, passing walk test |
 | Scattered notes / Rozrzucone notatki | `workspace-knowledge` | Linked, sourced notes and an index |
+| Text sounds generic / Tekst brzmi sztucznie | `workspace-humanizer` | Natural draft with factual fidelity |
+| Improve existing work / Ulepsz projekt | `workspace-improve` | Evidence-backed backlog and first safe slice |
+| Advertising visuals / Grafiki reklamowe | `workspace-ad-creative` | Concepts, exact copy and render-ready prompts |
+| Organic posts / Posty i karuzele | `workspace-social-content` | Channel-specific copy and slide briefs |
+| Review rendered visuals / Kontrola grafik | `workspace-visual-qa` | Located findings, fixes and verdict |
+| Choose next skill / Dobór skilla | `workspace-router` | One next skill and an advisory route |
 
 **Combine / Połącz:** intake → plan → verify → handoff for a build; research → docs → verify for a guide; report → dreaming → human review for improving the workspace. Don’t load all bundles into every session.
 

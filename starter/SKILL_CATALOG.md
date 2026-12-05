@@ -10,7 +10,9 @@ To katalog linków: starter niczego stąd nie instaluje ani nie uruchamia. Zaczn
 ## Choose one workflow / Wybierz jeden workflow
 
 - **Vertical video / Rolki:** start with `workspace-reels`; pick Remotion for React-based timelines, or Hyperframes for HTML-first motion, only when you can render and review locally.
-- **Meta Ads:** start with `workspace-meta-ads` for the test plan; use Meta Ads Designer for the visual draft or `ad-creative` for additional creative hypotheses. Keep account changes and publication separate.
+- **Meta Ads:** start with `workspace-meta-ads` for the test plan; use `workspace-ad-creative` for concepts and prompts, then `workspace-visual-qa` for actual renders. Inspect the pinned Meta Ads Designer only for deeper production. Keep account changes and publication separate.
+- **Organic content:** use `workspace-social-content`, then `workspace-humanizer`; verify before delivery.
+- **Project improvements:** start with `workspace-improve`; review evidence and scope before implementation.
 - **SEO:** start with `workspace-seo`; use `seo-audit` for technical depth or `ai-seo` to plan visibility checks for AI search.
 - **Web and product / Strony i produkty:** use `workspace-design` before `workspace-build`; add Impeccable for interface critique, or Superpowers for implementation discipline.
 
@@ -124,3 +126,7 @@ Skille, których naprawdę używamy obok Hermesa — sprawdzone na GitHubie, z l
 - **[Company Brain Builder](https://github.com/aievolutionpl/company-brain/blob/8c0969da3326b78622cb3ecad2a547d6bdf86fe1/SKILL.md)** — Turn a company website into a source-backed brain and agent pack (facts, approved claims, brand tokens, competitors) / Baza wiedzy o firmie klienta ze źródłami. [aievolutionpl/company-brain](https://github.com/aievolutionpl/company-brain) · no license file at this commit; needs `pip install` of its CLI (Pillow, CairoSVG) and network access for capture. Start with `workspace-company-brain`, which defines where the brain lives in this workspace.
 - **[ICM Architect](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md)** — Design a process or idea into a folder-as-architecture workspace, or restructure an existing repo or vault (Interpretable Context Methodology) / Struktura folderów jako architektura agenta. [RinDig/icm-architect](https://github.com/RinDig/icm-architect) · [MIT](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/LICENSE). `workspace-restructure`, `tools/check.py`, `tools/index.py` and the contract template adapt its ideas; reach for the full skill for pipelines, context maps or quote-checked knowledge bundles.
 - **[Step Beyond (full)](https://github.com/aievolutionpl/step-beyond/blob/8f9dd8ef4d47d9523c39f101406bc448addd91bf/skills/step-beyond/SKILL.md)** — The full version of workspace-step-beyond / Pełna wersja Step Beyond. [aievolutionpl/step-beyond](https://github.com/aievolutionpl/step-beyond) · [MIT](https://github.com/aievolutionpl/step-beyond/blob/8f9dd8ef4d47d9523c39f101406bc448addd91bf/LICENSE).
+
+## [aievolutionpl/social-motion-agent](https://github.com/aievolutionpl/social-motion-agent)
+
+- **[Social Motion Studio](https://github.com/aievolutionpl/social-motion-agent/blob/094f23609e613e97fa863c7da0fafb125ba507d2/.agents/skills/social-motion-studio/SKILL.md)** — Motion films, explainers and screen tutorials. [MIT repository license](https://github.com/aievolutionpl/social-motion-agent/blob/094f23609e613e97fa863c7da0fafb125ba507d2/LICENSE). Requires its own production workspace and potentially external renderers or providers. Review prerequisites, dependencies and permissions; start locally with workspace-reels and workspace-visual-qa.

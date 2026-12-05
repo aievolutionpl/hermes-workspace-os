@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="27 skilli" src="https://img.shields.io/badge/skille-27-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="33 skilli" src="https://img.shields.io/badge/skille-33-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code, Cursor albo czat" src="https://img.shields.io/badge/agenci-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20Cursor%20·%20czat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero zależności" src="https://img.shields.io/badge/zależności-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -22,7 +22,8 @@
   <a href="README.md">English</a> ·
   <a href="#szybki-start">Szybki start</a> ·
   <a href="#co-agent-ma-przeczytać">Kolejność czytania</a> ·
-  <a href="#27-skilli">Skille</a> ·
+  <a href="#automatyczny-dobór-skilli">Auto router</a> ·
+  <a href="#33-skilli">Skille</a> ·
   <a href="#company-brain">Company brain</a> ·
   <a href="#aktualizacja">Aktualizacja</a> ·
   <a href="SECURITY.md">Bezpieczeństwo</a>
@@ -94,7 +95,7 @@ Każdy workspace ma `AGENTS.md` z kolejnością czytania i zasadami, a skille le
 
 Otwórz utworzony folder w wybranym narzędziu AI i wklej:
 
-> Przeczytaj START_HERE.md, ACTIVE_CONTEXT.md i TASKS.md. Ustal aktualne zadanie lub utwórz je na podstawie mojego briefu. Wybierz jeden skill z SKILL_MAP.md. Pracuj w folderze projektu, zweryfikuj wynik i przed zakończeniem zapisz następny krok. Nie publikuj ani nie wykonuj zewnętrznych zmian bez mojej zgody.
+> Przeczytaj START_HERE.md, ACTIVE_CONTEXT.md i TASKS.md. Ustal aktualne zadanie lub utwórz je na podstawie mojego briefu. Użyj routera z ROUTER.md albo dobierz jeden skill z SKILL_MAP.md. Pracuj w folderze projektu, zweryfikuj wynik i przed zakończeniem zapisz następny krok. Nie publikuj ani nie wykonuj zewnętrznych zmian bez mojej zgody.
 
 W zwykłym czacie wklejasz pakiet startowy i sam zapisujesz pliki zwrócone przez agenta. Wszystkie tryby opisuje [instrukcja podłączenia](starter/BOOTSTRAP.md).
 
@@ -117,7 +118,7 @@ Czy to naprawdę gotowe?
   → evidence/<task-id>/      prawdziwa kontrola, nie jej streszczenie
 
 Zaczynasz pracę?
-  → SKILL_MAP.md             JEDEN skill na obecne wąskie gardło
+  → ROUTER.md / SKILL_MAP.md  JEDEN skill na obecne wąskie gardło
 
 Kończysz?
   → raz zaktualizuj TASKS.md → utrwal fakty → zostaw jeden następny krok
@@ -148,10 +149,29 @@ Wybór agentów jest przykładowy, ich role nie są narzucone. Wspólny folder n
 
 Raporty dzienne i tygodniowe korzystają z lokalnego dziennika aktywności. **Dreaming** szuka powtarzającego się wzorca popartego dowodami z różnych zadań. Proponuje jedną małą, odwracalną poprawkę lub nie proponuje żadnej, jeżeli dowodów jest za mało. Nigdy sam nie nadpisuje pamięci ani skilli. Polecenia, fikcyjne dane demo i proces akceptacji: [GUIDE](starter/GUIDE.md).
 
-## 27 skilli
+## Automatyczny dobór skilli
+
+Nie musisz pamiętać nazw 33 skilli. Agent przed większym zadaniem używa lokalnego routera, który proponuje pierwszy skill i krótką ścieżkę dalszej pracy.
+
+```bash
+# W utworzonym workspace:
+python3 tools/route.py "Przygotuj Meta Ads dla klienta" --client
+python3 tools/route.py "Napisz post na Facebooka" --json
+```
+
+| Polecenie | Proponowana ścieżka |
+| --- | --- |
+| Meta Ads dla znanej firmy | Company Brain → Meta Ads → Ad Creative → Visual QA → Verify → Handoff |
+| Napisz post | Social Content → Humanizer → Verify → Handoff |
+| Dopracuj projekt | Improve → wybór kolejnego skilla na podstawie audytu |
+| Sprawdź grafikę | Visual QA → Verify |
+
+Router działa lokalnie, bez modelu, API i zapisu briefu. Reguły słów i fraz obsługują polski i angielski; gdy wynik jest niejednoznaczny, agent wybiera na podstawie intencji i mapy. Router nie instaluje skilli ani nie uruchamia ich automatycznie. Wczytywany jest **jeden skill na aktualny etap**. Zobacz [ROUTER.md](starter/ROUTER.md).
+
+## 33 skilli
 
 <p align="center">
-  <img src="assets/readme/skills-pl.svg" alt="27 skilli w czterech obszarach: tworzenie, marketing, prowadzenie projektu oraz agenci i nauka" width="100%">
+  <img src="assets/readme/skills-pl.svg" alt="33 skilli w czterech obszarach: tworzenie, marketing, prowadzenie projektu oraz agenci i nauka" width="100%">
 </p>
 
 Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_MAP](starter/SKILL_MAP.md). Każdy skill przechodzi walidację standardu Agent Skills (`python3 workspace.py check-skills`), a jego opis mówi, kiedy go użyć, więc agent wybiera trafniej.
@@ -166,6 +186,10 @@ Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_M
 | `workspace-restructure` | `workspace-grill` | `workspace-handoff` | `workspace-report` |
 |  |  | `workspace-automation-plan` | `workspace-dreaming` |
 |  |  |  | `workspace-skill-scout` |
+| `workspace-humanizer` | `workspace-ad-creative` | `workspace-improve` | `workspace-router` |
+| `workspace-visual-qa` | `workspace-social-content` |  |  |
+
+**Nowe skille:** Humanizer poprawia tekst bez zmiany faktów; Improve prowadzi audyt; Ad Creative planuje grafiki reklamowe; Social Content przygotowuje posty; Visual QA sprawdza wyrenderowane materiały; Router dobiera kolejny skill.
 
 **Gotowe ścieżki:** company-brain → marketing → reels → verify (content dla klienta) · company-brain → meta-ads → evidence (test reklamy) · design → build → verify (strona) · seo → build → verify (poprawka SEO).
 

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="27 skills" src="https://img.shields.io/badge/skills-27-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="33 skills" src="https://img.shields.io/badge/skills-33-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code, Cursor or plain chat" src="https://img.shields.io/badge/agents-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20Cursor%20·%20chat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -22,7 +22,8 @@
   <a href="README.pl.md">Po polsku</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#what-should-the-agent-read">Read order</a> ·
-  <a href="#27-skills">Skills</a> ·
+  <a href="#automatic-skill-routing">Auto router</a> ·
+  <a href="#33-skills">Skills</a> ·
   <a href="#company-brain">Company brain</a> ·
   <a href="#upgrading">Upgrading</a> ·
   <a href="SECURITY.md">Security</a>
@@ -94,7 +95,7 @@ Every workspace ships an `AGENTS.md` with the read order and rules, and its skil
 
 Open the generated workspace in your agent, then try:
 
-> Read START_HERE.md, ACTIVE_CONTEXT.md and TASKS.md. Identify the current task or create one from my brief. Choose one skill from SKILL_MAP.md. Work in the project folder, verify the result and save the next action before stopping. Ask before publishing or making external changes.
+> Read START_HERE.md, ACTIVE_CONTEXT.md and TASKS.md. Identify the current task or create one from my brief. Use the router in ROUTER.md or choose one skill from SKILL_MAP.md. Work in the project folder, verify the result and save the next action before stopping. Ask before publishing or making external changes.
 
 In chat-only mode you paste the bootstrap packet and save the returned files yourself. See the [connection guide](starter/BOOTSTRAP.md) for all modes.
 
@@ -117,7 +118,7 @@ Is it really done?
   → evidence/<task-id>/      the actual check, not a summary of it
 
 Starting real work?
-  → SKILL_MAP.md             pick ONE skill for the current bottleneck
+  → ROUTER.md / SKILL_MAP.md  pick ONE skill for the current bottleneck
 
 Finishing?
   → update TASKS.md once → promote stable facts → leave one next action
@@ -148,10 +149,29 @@ The agents are examples; their roles are not hard-coded. Sharing a folder is not
 
 Daily and weekly reports read a local activity journal. **Dreaming** looks for a recurring pattern backed by evidence across tasks and proposes one small, reversible improvement, or no change if evidence is insufficient. It never rewrites memory or skills by itself. See [GUIDE](starter/GUIDE.md) for commands, fictional demo data and human review.
 
-## 27 skills
+## Automatic skill routing
+
+No need to remember 33 skill names. For meaningful work the agent uses a local router to recommend the next skill and a short sequence.
+
+```bash
+# In the generated workspace:
+python3 tools/route.py "Prepare Meta Ads for a client" --client
+python3 tools/route.py "Write a social media post" --json
+```
+
+| Request | Suggested sequence |
+| --- | --- |
+| Meta ads for a known business | Company Brain → Meta Ads → Ad Creative → Visual QA → Verify → Handoff |
+| Write a social post | Social Content → Humanizer → Verify → Handoff |
+| Improve a project | Improve → choose next skill from the audit |
+| Review a graphic | Visual QA → Verify |
+
+The router runs locally without a model, API or brief persistence. English and Polish keyword/phrase rules are advisory; ambiguous requests are resolved by the agent using intent and the skill map. It never installs or executes skills automatically. Load **one skill for the current stage**, not the whole library. See [ROUTER.md](starter/ROUTER.md).
+
+## 33 skills
 
 <p align="center">
-  <img src="assets/readme/skills-en.svg" alt="27 reusable skills grouped into creation, growth, project operations and agent learning" width="100%">
+  <img src="assets/readme/skills-en.svg" alt="33 reusable skills grouped into creation, growth, project operations and agent learning" width="100%">
 </p>
 
 Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](starter/SKILL_MAP.md). Every skill passes the Agent Skills spec check (`python3 workspace.py check-skills`) and its description says when to use it, so agents pick the right one.
@@ -166,6 +186,10 @@ Load **one** for the current bottleneck. Full table with outputs: [SKILL_MAP](st
 | `workspace-restructure` | `workspace-grill` | `workspace-handoff` | `workspace-report` |
 |  |  | `workspace-automation-plan` | `workspace-dreaming` |
 |  |  |  | `workspace-skill-scout` |
+| `workspace-humanizer` | `workspace-ad-creative` | `workspace-improve` | `workspace-router` |
+| `workspace-visual-qa` | `workspace-social-content` |  |  |
+
+**New skills:** Humanizer improves writing without changing facts; Improve audits and prioritizes changes; Ad Creative plans visual ads; Social Content creates posts; Visual QA inspects actual renders; Router recommends the next skill.
 
 **Ready-made routes:** company-brain → marketing → reels → verify (client content) · company-brain → meta-ads → evidence (ad test) · design → build → verify (website) · seo → build → verify (search fix).
 

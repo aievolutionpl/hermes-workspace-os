@@ -16,7 +16,7 @@ Nie wskazuj istniejącego projektu ani katalogu konfiguracji agenta. Instalator 
 - **Any other file-capable assistant:** open the folder and paste the prompt below. The agent reads the named Markdown file directly. No automatic integration or configuration write is assumed.
 - **Chat only:** in the starter checkout run `python3 workspace.py bootstrap --skill workspace-reels` (replace the name using [the map](SKILL_MAP.md)). Paste the printed instructions and your authorized brief into the chat. Ask for filename-labelled outputs; save them yourself. Do not upload `local/`, secrets, or customer data.
 
-> Open START_HERE.md in this project, then read ACTIVE_CONTEXT.md, TASKS.md and SKILL_MAP.md. Tell me which skill matches the task and open only its SKILL.md and any relevant reference. Work in the project folder only. If the workspace has not been created, show me the exact new path and preview before creating it. If you cannot read or write files, say so and return drafts labelled with intended filenames. Do not touch my agent profile or publish anything.
+> Open START_HERE.md in this project, then read ACTIVE_CONTEXT.md, TASKS.md and SKILL_MAP.md. For meaningful work use the local router in ROUTER.md, or choose from the map if no shell is available. Tell me which skill matches the current task and open only its SKILL.md and relevant references. Work in the project folder only. If the workspace has not been created, show me the exact new path and preview before creating it. If you cannot read or write files, say so and return drafts labelled with intended filenames. Do not touch my agent profile or publish anything.
 
 ## 3. First task / Pierwsze zadanie
 

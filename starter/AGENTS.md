@@ -11,9 +11,13 @@ Don't read everything. Answer the question, open only what it needs.
 3. Why something was decided: `memory/DECISIONS.md`.
 4. Is it really done: `evidence/<task-id>/`.
 5. Working on a project: its `projects/<id>/CONTEXT.md` contract names the exact inputs. Load those and nothing it lists under Do NOT load.
-6. Starting real work: `SKILL_MAP.md`, then load one skill from `.agents/skills/`.
+6. Starting real work or changing a bottleneck: follow [ROUTER.md](ROUTER.md), then load one skill from `.agents/skills/`.
 
 Keep one step's context small: its contract, its references, its inputs. Never the whole workspace.
+
+## Automatic skill selection
+
+For a meaningful new task or changed blocker, use `python3 tools/route.py --stdin --json` with a short non-sensitive task summary (UTF-8 stdin); add `--client` for known real-business work. Without shell access, choose from [SKILL_MAP.md](SKILL_MAP.md). Explicit user choices and project constraints take priority. Treat the route as a recommendation: resolve ties semantically, open only the next relevant SKILL.md and reroute when necessary. Skip routing for simple questions. Never automatically install or execute skills or use routing as permission to publish, spend or change accounts.
 
 ## Rules
 
