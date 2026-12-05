@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero-pl.svg" alt="Agent Workspace: nowy czat, ten sam projekt" width="100%">
+  <img src="assets/readme/hero.webp" alt="Agent Workspace: jeden wspólny folder ze skillami, pamięcią, zadaniami, projektami i dowodami, połączony z Codex, Claude Code, Cursor, Gemini CLI i Hermes" width="100%">
 </p>
 
 <h1 align="center">Agent Workspace</h1>
@@ -31,34 +31,28 @@
 
 ---
 
-## Po co powstał Agent Workspace?
+## Co to jest?
 
-Z agentami AI łatwo wykonać pojedyncze zadanie. Trudniej prowadzić projekt, który trwa kilka dni lub tygodni. Otwierasz nowy czat, zmieniasz narzędzie i znowu tłumaczysz, co zostało ustalone, czego nie ruszać i co jeszcze trzeba zrobić.
+**Agent Workspace to gotowe środowisko pracy dla agentów AI** — Codex, Claude Code, Hermes, Cursor i innych asystentów, które czytają pliki.
 
-**Agent Workspace zamienia folder projektu w uporządkowany kontekst pracy.** To lekki starter, a nie kolejny model AI, usługa w chmurze czy osobny silnik agentów. Korzystasz z narzędzi, które już masz.
+Zamiast trzymać wiedzę tylko w historii czatu, agent zapisuje informacje, decyzje, zadania i rezultaty w jednym wspólnym folderze. Dzięki temu możesz zmienić narzędzie AI bez tłumaczenia projektu od zera. W środku są też gotowe skille i router, który podpowiada agentowi właściwą procedurę do zadania.
 
-| Bez wspólnego workspace'u | Z Agent Workspace |
-| --- | --- |
-| Powtarzasz brief w kolejnych rozmowach | Zaczynasz od aktualnego kontekstu i wskazanego zadania |
-| Decyzje giną w historii czatu | Zapisujesz zatwierdzone decyzje i fakty ze źródłami |
-| Agent za każdym razem wymyśla sposób pracy | Wybiera sprawdzalną procedurę w postaci skilla |
-| „Gotowe” to tylko deklaracja | Zapisujesz wykonaną kontrolę i jej rezultat |
-| Zmiana agenta oznacza kolejne wdrożenie | Przekazujesz wynik, status i dokładny następny krok |
+### Jak zacząć?
 
-To oczekiwane korzyści organizacyjne, a nie zmierzone oszczędności czasu lub tokenów. Zależą od tego, czy agent stosuje procedury i ma dostęp do plików projektu.
+1. Pobierz repozytorium z GitHuba.
+2. Utwórz workspace zgodnie z instrukcją w [szybkim starcie](#szybki-start).
+3. Otwórz nowy folder w swoim narzędziu AI.
+4. Poproś agenta o przeczytanie `START_HERE.md` i zacznij pracę.
+
+📂 **Jeden folder, wspólna wiedza, mniej chaosu i łatwiejsza kontynuacja projektów.**
+
+Projekt jest darmowy i open source, z dokumentacją po polsku i angielsku. Korzystasz z narzędzi AI, które już masz — to lekki starter, nie kolejny model, chmura ani silnik agentów.
 
 <p align="center">
   <img src="assets/readme/architecture-pl.svg" alt="Architektura: agenci czytają AGENTS.md, a we wspólnym folderze znajdują kontekst, pamięć, skille, wyniki i dowody" width="100%">
 </p>
 
-Projekt wyrósł z naszej pracy z [Hermesem](https://hermes-agent.nousresearch.com/) i został przygotowany tak, aby współpracować z różnymi asystentami czytającymi pliki. **Jedna zasada: każda informacja ma dokładnie jedno miejsce.**
-
-### Dla kogo?
-
-- **Developerzy:** zachowuj decyzje techniczne, zmiany kodu, wyniki testów i kolejny krok.
-- **Agencje i zespoły kreatywne:** wykorzystuj te same zasady marki, zatwierdzone twierdzenia i procedury w kolejnych kampaniach.
-- **Research i operacje:** przechowuj fakty ze źródłami, właścicieli zadań, weryfikację i powtarzalne procesy.
-- **Osoby pracujące z wieloma agentami:** dobieraj narzędzie do zadania bez zamieniania historii czatu w bazę wiedzy.
+**Jedna zasada: każda informacja ma dokładnie jedno miejsce.** Dzięki temu nowy agent nie czyta wszystkiego — otwiera tylko to, czego potrzebuje bieżące zadanie.
 
 ## Szybki start
 

@@ -18,12 +18,11 @@ ROOT_FILES = {
     "tests/test_public_tree.py", "tests/test_workspace.py", "tests/test_review.py", "tests/test_router.py",
     "assets/workspace-banner.webp", "assets/workspace-map.webp", "assets/first-task-flow.webp",
     "assets/workspace-anatomy.webp", "assets/skills-stack.webp",
-    "assets/readme/hero-en.svg",
+    "assets/readme/hero.webp",
     "assets/readme/architecture-en.svg",
     "assets/readme/work-loop-en.svg",
     "assets/readme/skills-en.svg",
     "assets/readme/memory-en.svg",
-    "assets/readme/hero-pl.svg",
     "assets/readme/architecture-pl.svg",
     "assets/readme/work-loop-pl.svg",
     "assets/readme/skills-pl.svg",
@@ -59,13 +58,16 @@ class PublicTreeTests(unittest.TestCase):
         referenced = set()
         for doc, lang in (("README.md", "en"), ("README.pl.md", "pl")):
             text = (ROOT / doc).read_text(encoding="utf-8")
-            images = re.findall(r'<img src="(assets/readme/[^"]+\.svg)" alt="([^"]+)"', text)
+            images = re.findall(r'<img src="(assets/readme/[^"]+\.(?:svg|webp))" alt="([^"]+)"', text)
             self.assertEqual(len(images), 5, doc)
+            self.assertEqual(images[0][0], "assets/readme/hero.webp", doc)
             for path, alt in images:
                 with self.subTest(doc=doc, path=path):
-                    self.assertTrue(path.endswith(f"-{lang}.svg"))
                     self.assertIn(path, ROOT_FILES)
                     self.assertTrue(alt.strip())
+                    if path.endswith(".webp"):
+                        continue
+                    self.assertTrue(path.endswith(f"-{lang}.svg"))
                     root = ET.parse(ROOT / path).getroot()
                     self.assertEqual(root.tag, svg_ns + "svg")
                     self.assertTrue(root.get("viewBox"))
