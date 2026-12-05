@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 VERSION = "2.0.0"
 SOURCE = Path(__file__).resolve().parent
@@ -162,9 +163,15 @@ def write_file(target, name, data, *, exclusive=False):
         with dest.open("xb") as stream:
             stream.write(data)
         return
-    temp = dest.with_name(dest.name + ".tmp-workspace")
-    temp.write_bytes(data)
-    os.replace(temp, dest)
+    # An exclusively created temp file can't follow or truncate anything already at that path.
+    handle, temp = tempfile.mkstemp(dir=dest.parent, prefix=f".{dest.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "wb") as stream:
+            stream.write(data)
+        os.replace(temp, dest)
+    except BaseException:
+        Path(temp).unlink(missing_ok=True)
+        raise
 
 
 def legacy_hashes():

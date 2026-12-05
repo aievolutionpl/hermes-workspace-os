@@ -152,7 +152,10 @@ class StarterTests(unittest.TestCase):
         self.assertIn("~ update: START_HERE.md", preview)
         self.assertIn("changed locally, kept: GUIDE.md", preview)
         self.assertFalse((self.target / "AGENTS.md").exists())
+        victim = self.home / "auth.json"
+        (self.target / "START_HERE.md.tmp-workspace").symlink_to(victim)
         self.cli("upgrade", self.target)
+        self.assertEqual(victim.read_text(), "synthetic private sentinel")
         self.assertEqual(board.read_text(), "my private task")
         self.assertEqual(guide.read_text(), "my own guide")
         self.assertTrue((self.target / ".workspace/incoming/GUIDE.md").is_file())

@@ -19,8 +19,10 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Build starter folder and zip
         run: |
-          python workspace.py init dist/agent-workspace --no-git --claude
-          cd dist && zip -qr "agent-workspace-${GITHUB_REF_NAME}.zip" agent-workspace
+          # init refuses targets inside the starter checkout, so build in the runner's temp dir.
+          python workspace.py init "$RUNNER_TEMP/agent-workspace" --no-git --claude
+          mkdir -p dist
+          (cd "$RUNNER_TEMP" && zip -qr "$GITHUB_WORKSPACE/dist/agent-workspace-${GITHUB_REF_NAME}.zip" agent-workspace)
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -48,7 +48,11 @@ projects/<client>/brain/                 one client only, ignored by Git
 5. Ask the owner at most 5 to 8 questions (priority offer, best customer, differentiators, claims they approve, official logo and colours, forbidden topics). Only their answers turn facts into `CONFIRMED` and claims into approved ones. Rebuild.
 6. Add the pointer line to `memory/FACTS.md`, the readiness score and top 3 next actions to the task, and verify with `workspace-verify` (open `brandbook.html` and the brand board, check the logo is real).
 
-**Manual mode (no CLI):** create `projects/<client>/brain/AGENT_CONTEXT.md` by hand with sections Company, Offer, Audience, Tone, Approved claims (owner-confirmed only, each with a source), Open questions. Downstream skills treat it the same way.
+**Manual mode (no CLI):** produce the same two files downstream skills read, at the same paths:
+- `projects/<client>/brain/output/AGENT_CONTEXT.md` with sections Company, Offer, Audience, Tone, Open questions;
+- `projects/<client>/brain/output/approved_claims.json`: a JSON array of owner-confirmed claims only, each `{"claim": "...", "source": "...", "verified_at": "YYYY-MM-DD"}`. Start with `[]`.
+
+Keep unconfirmed statements under Open questions, never in the claims file.
 
 ## Modes REFRESH and AUDIT
 
