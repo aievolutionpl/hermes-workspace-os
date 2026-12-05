@@ -6,12 +6,12 @@
 
 <p align="center">
   <b>Agent zapomina. Ten folder nie.</b><br>
-  Przenośny workspace z pamięcią projektu, 33 skillami i sprawdzonymi przekazaniami.<br>
+  Przenośny workspace z pamięcią projektu, 36 skillami i sprawdzonymi przekazaniami.<br>
   Nowy czat. Ten sam projekt. Działa z agentem, którego już używasz.
 </p>
 
 <p align="center">
-  <img alt="33 skilli" src="https://img.shields.io/badge/skille-33-c6f432?style=flat-square&labelColor=0f3b46">
+  <img alt="36 skilli" src="https://img.shields.io/badge/skille-36-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Hermes, Codex, Claude Code, Cursor albo czat" src="https://img.shields.io/badge/agenci-Hermes%20·%20Codex%20·%20Claude%20Code%20·%20Cursor%20·%20czat-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Zero zależności" src="https://img.shields.io/badge/zależności-zero-c6f432?style=flat-square&labelColor=0f3b46">
   <img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-c6f432?style=flat-square&labelColor=0f3b46">
@@ -23,7 +23,7 @@
   <a href="#szybki-start">Szybki start</a> ·
   <a href="#co-agent-ma-przeczytać">Kolejność czytania</a> ·
   <a href="#automatyczny-dobór-skilli">Auto router</a> ·
-  <a href="#33-skilli">Skille</a> ·
+  <a href="#36-skilli">Skille</a> ·
   <a href="#company-brain">Company brain</a> ·
   <a href="#aktualizacja">Aktualizacja</a> ·
   <a href="SECURITY.md">Bezpieczeństwo</a>
@@ -37,16 +37,7 @@
 
 Zamiast trzymać wiedzę tylko w historii czatu, agent zapisuje informacje, decyzje, zadania i rezultaty w jednym wspólnym folderze. Dzięki temu możesz zmienić narzędzie AI bez tłumaczenia projektu od zera. W środku są też gotowe skille i router, który podpowiada agentowi właściwą procedurę do zadania.
 
-### Jak zacząć?
-
-1. Pobierz repozytorium z GitHuba.
-2. Utwórz workspace zgodnie z instrukcją w [szybkim starcie](#szybki-start).
-3. Otwórz nowy folder w swoim narzędziu AI.
-4. Poproś agenta o przeczytanie `START_HERE.md` i zacznij pracę.
-
-📂 **Jeden folder, wspólna wiedza, mniej chaosu i łatwiejsza kontynuacja projektów.**
-
-Projekt jest darmowy i open source, z dokumentacją po polsku i angielsku. Korzystasz z narzędzi AI, które już masz — to lekki starter, nie kolejny model, chmura ani silnik agentów.
+[Utwórz workspace](#szybki-start) · [Wypróbuj trzy briefy](#trzy-briefy-do-wypróbowania) · [Przeczytaj audyt techniczny](docs/audit-and-roadmap.md)
 
 <p align="center">
   <img src="assets/readme/architecture-pl.svg" alt="Architektura: agenci czytają AGENTS.md, a we wspólnym folderze znajdują kontekst, pamięć, skille, wyniki i dowody" width="100%">
@@ -63,6 +54,14 @@ python3 workspace.py init ../my-agent-workspace --dry-run   # podgląd, bez zapi
 python3 workspace.py init ../my-agent-workspace             # dodaj --claude dla Claude Code
 python3 workspace.py doctor ../my-agent-workspace
 ```
+
+Jeszcze przed podłączeniem agenta możesz sprawdzić, czy router działa. W tym samym katalogu uruchom:
+
+```bash
+python3 ../my-agent-workspace/tools/route.py "Zdiagnozuj błąd CI"
+```
+
+W wierszu `Next skill` zobaczysz `workspace-ci-triage`. Komenda wyświetla rekomendację.
 
 **Wymagania:** Python 3.10+. Git do klonowania i natywnego wykrywania skilli. Bez kluczy API, bez paczek, bez połączeń sieciowych podczas instalacji.
 
@@ -145,7 +144,7 @@ Raporty dzienne i tygodniowe korzystają z lokalnego dziennika aktywności. **Dr
 
 ## Automatyczny dobór skilli
 
-Nie musisz pamiętać nazw 33 skilli. Agent przed większym zadaniem używa lokalnego routera, który proponuje pierwszy skill i krótką ścieżkę dalszej pracy.
+Nie musisz pamiętać nazw 36 skilli. Agent przed większym zadaniem używa lokalnego routera, który proponuje pierwszy skill i krótką ścieżkę dalszej pracy.
 
 ```bash
 # W utworzonym workspace:
@@ -162,10 +161,10 @@ python3 tools/route.py "Napisz post na Facebooka" --json
 
 Router działa lokalnie, bez modelu, API i zapisu briefu. Reguły słów i fraz obsługują polski i angielski; gdy wynik jest niejednoznaczny, agent wybiera na podstawie intencji i mapy. Router nie instaluje skilli ani nie uruchamia ich automatycznie. Wczytywany jest **jeden skill na aktualny etap**. Zobacz [ROUTER.md](starter/ROUTER.md).
 
-## 33 skilli
+## 36 skilli
 
 <p align="center">
-  <img src="assets/readme/skills-pl.svg" alt="33 skilli w czterech obszarach: tworzenie, marketing, prowadzenie projektu oraz agenci i nauka" width="100%">
+  <img src="assets/readme/skills-pl.svg" alt="36 skilli w czterech obszarach: tworzenie, marketing, prowadzenie projektu oraz agenci i nauka" width="100%">
 </p>
 
 Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_MAP](starter/SKILL_MAP.md). Każdy skill przechodzi walidację standardu Agent Skills (`python3 workspace.py check-skills`), a jego opis mówi, kiedy go użyć, więc agent wybiera trafniej.
@@ -178,12 +177,18 @@ Załaduj **jeden** na obecne wąskie gardło. Pełna tabela z wynikami: [SKILL_M
 | `workspace-step-beyond` | `workspace-meta-ads` | `workspace-verify` | `workspace-coordinate` |
 | `workspace-knowledge` | `workspace-seo` | `workspace-git-review` | `workspace-memory` |
 | `workspace-restructure` | `workspace-grill` | `workspace-handoff` | `workspace-report` |
-|  |  | `workspace-automation-plan` | `workspace-dreaming` |
-|  |  |  | `workspace-skill-scout` |
+| `workspace-ci-triage` | `workspace-campaign-measurement` | `workspace-automation-plan` | `workspace-dreaming` |
+|  |  | `workspace-backlog-triage` | `workspace-skill-scout` |
 | `workspace-humanizer` | `workspace-ad-creative` | `workspace-improve` | `workspace-router` |
 | `workspace-visual-qa` | `workspace-social-content` |  |  |
 
-**Nowe skille:** Humanizer poprawia tekst bez zmiany faktów; Improve prowadzi audyt; Ad Creative planuje grafiki reklamowe; Social Content przygotowuje posty; Visual QA sprawdza wyrenderowane materiały; Router dobiera kolejny skill.
+### Trzy briefy do wypróbowania
+
+| Daj agentowi taki brief | Co dostaniesz |
+| --- | --- |
+| „Porównaj wyniki kampanii na podstawie wydatków i zapisów z eksportu”. | Wydatki, zapisy i koszt zapisu w każdym kanale oraz decyzję, którą uzasadniają dane. [Przykład z wyliczeniem](starter/.agents/skills/workspace-campaign-measurement/references/example.md) |
+| „Zdiagnozuj błąd CI. Plik testowy istnieje, a w moim IDE test przechodzi”. | Krok, który się nie powiódł, przyczynę rozbieżności i komendę do sprawdzenia poprawki. [Przykład diagnozy](starter/.agents/skills/workspace-ci-triage/references/example.md) |
+| „Ustal priorytety backlogu. Mamy dwie godziny, termin mija jutro”. | Kolejność zadań z ich ID, zależność blokującą pracę i zadanie do odłożenia. [Przykład decyzji](starter/.agents/skills/workspace-backlog-triage/references/example.md) |
 
 **Gotowe ścieżki:** company-brain → marketing → reels → verify (content dla klienta) · company-brain → meta-ads → evidence (test reklamy) · design → build → verify (strona) · seo → build → verify (poprawka SEO).
 

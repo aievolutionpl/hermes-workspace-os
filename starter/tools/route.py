@@ -17,6 +17,27 @@ RULES = {
     "company-brain": (4, r"\b(?:company brain|brand brain|brand memory|baza wiedzy o firmie|wiedza o marce|profil firmy|brand context|kontekst marki)\b", "company-brain verify handoff"),
     "reels": (4, r"\b(?:reels?|rolk\w*|shorts|short[- ]form video|vertical video|motion video|storyboard|video script|scenariusz (filmu|rolki))\b", "reels visual-qa verify handoff"),
     "seo": (4, r"\b(?:seo|geo audit|search visibility|search console|pozycjon\w*|widocznosc w wyszukiw\w*)\b", "seo verify handoff"),
+    "campaign-measurement": (
+        5,
+        r"\b(?:campaign (?:measurement|performance|results|tracking)|(?:measure|compare) campaign results|"
+        r"(?:meta ads|paid ads?) (?:results|performance|tracking)|(?:wynik\w*|pomiar\w*|skutecznosc\w*|efektywnosc\w*) (?:tej |naszej )?(?:kampanii|reklam)|"
+        r"koszt pozyskania|cost per (?:lead|signup|acquisition)|utm (?:tags?|tracking)|tagi utm)\b",
+        "campaign-measurement verify handoff",
+    ),
+    "ci-triage": (
+        5,
+        r"\b(?:ci (?:triage|failure\w*|job failed|is (?:red|failing)|failed)|(?:failing|failed|broken|red) ci|"
+        r"failing (?:workflow|pipeline)|github actions (?:failed|failure)|workflow (?:run )?(?:fails|failed|failure)|(?:blad|awari\w*|problem) (?:w |z )?ci|"
+        r"czerwon\w* ci|ci (?:nie przechodzi|nie przeszlo|padlo)|nieudany (?:build|workflow))\b",
+        "ci-triage verify handoff",
+    ),
+    "backlog-triage": (
+        4,
+        r"\b(?:backlog (?:triage|refinement|priorit\w*)|(?:prioriti[sz]\w*|rank|triage) (?:the |our )?backlog|"
+        r"weekly priorities|priorytet\w* (?:na tydzien|tygodnia|backlog\w*|zadan)|"
+        r"(?:uporzadkuj|uszereguj) (?:ten )?backlog)\b",
+        "backlog-triage handoff",
+    ),
     "marketing": (2, r"\b(?:marketing strategy|marketing plan|campaign strategy|strategia marketingowa|kampani\w*|campaign|positioning|funnel|lejek)\b", "marketing humanizer verify handoff"),
     "design": (2, r"\b(?:ui|ux|redesign|landing page|design system|dashboard design|projekt\w* (interfejs\w*|stron\w*)|zaprojektuj|design\w* (a |the )?(site|page|app|interface))\b", "design visual-qa verify handoff"),
     "build": (2, r"\b(?:implement\w*|wdroz\w*|zbuduj|build (a |the )?(feature|app|website|page)|fix (a |the )?bug|napraw\w* blad|napraw\w* kod|refactor\w*|refaktoryz\w*)\b", "build verify handoff"),
@@ -69,11 +90,12 @@ def route(brief, *, skill=None, client=False):
         scored = {name: weight for name, (weight, pattern, _) in RULES.items()
                   if re.search(pattern, text)}
         candidates = sorted(scored, key=lambda name: (-scored[name], name))
-        if {"meta-ads", "ad-creative"}.issubset(scored) and scored["meta-ads"] >= scored[candidates[0]]:
+        leaders = {name for name in candidates if scored[name] == scored[candidates[0]]}
+        if leaders == {"meta-ads", "ad-creative"}:
             primary, status = "meta-ads", "matched"
         elif not candidates:
             primary, status = None, "no_match"
-        elif len(candidates) > 1 and scored[candidates[0]] == scored[candidates[1]]:
+        elif len(leaders) > 1:
             primary, status = None, "ambiguous"
         else:
             primary, status = candidates[0], "matched"

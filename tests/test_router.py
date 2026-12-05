@@ -51,6 +51,36 @@ class RouterTests(unittest.TestCase):
                 self.assertEqual(result["status"], "matched")
                 self.assertEqual(result["primary"], "workspace-" + skill)
 
+    def test_operations_briefs_route_to_the_requested_deliverable(self):
+        cases = {
+            "Assess campaign performance": "campaign-measurement",
+            "Przeanalizuj wyniki kampanii": "campaign-measurement",
+            "Weekly report on Meta Ads performance": "campaign-measurement",
+            "Porównaj koszt pozyskania w Meta Ads": "campaign-measurement",
+            "Diagnose a failing CI job": "ci-triage",
+            "Zdiagnozuj błąd CI": "ci-triage",
+            "Ustal priorytety backlogu": "backlog-triage",
+            "Prioritise the backlog for this week": "backlog-triage",
+            "Plan a new campaign": "marketing",
+            "Zaplanuj kampanię": "marketing",
+            "Fix a bug in the app": "build",
+            "Create a weekly report": "report",
+        }
+        for brief, skill in cases.items():
+            with self.subTest(brief=brief):
+                result = route(brief)
+                self.assertEqual(result["status"], "matched")
+                self.assertEqual(result["primary"], "workspace-" + skill)
+        self.assertEqual(route("Compare campaign results", client=True)["next_skill"],
+                         "workspace-campaign-measurement")
+
+    def test_meta_creative_precedence_only_resolves_the_known_pair(self):
+        self.assertEqual(route("Meta Ads ad creative")["primary"], "workspace-meta-ads")
+        tied = route("SEO and Meta Ads ad creative")
+        self.assertEqual(tied["status"], "ambiguous")
+        self.assertIsNone(tied["next_skill"])
+        self.assertIn("workspace-seo", tied["candidates"])
+
     def test_client_preflight(self):
         self.assertEqual(route("Meta Ads", client=True)["route"], [
             "workspace-company-brain", "workspace-meta-ads", "workspace-ad-creative",

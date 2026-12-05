@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +44,7 @@ class StarterTests(unittest.TestCase):
                  if p.is_file() and ".git" not in p.relative_to(self.target).parts}
         self.assertEqual({line[2:] for line in preview.splitlines() if line.startswith("+ ")}, paths)
         self.assertEqual(paths, set(MANIFEST["FILES"]) | {MANIFEST["MANIFEST"]})
-        self.assertEqual(len(SKILLS), 33)
+        self.assertEqual(len(SKILLS), 36)
         for name in MANIFEST["DIRECTORIES"]:
             self.assertIn(f"directory: {name}/", preview)
             self.assertTrue((self.target / name).is_dir())
@@ -165,6 +166,42 @@ class StarterTests(unittest.TestCase):
         self.assertNotIn("update:", again)
         self.assertNotIn("add:", again)
 
+    def test_upgrade_fails_cleanly_for_invalid_manifest(self):
+        self.cli("init", self.target, "--no-git")
+        manifest = self.target / MANIFEST["MANIFEST"]
+        good = json.loads(manifest.read_bytes())
+        guide = self.target / "GUIDE.md"
+        guide.unlink()  # a successful upgrade would restore this file
+        for invalid in ([], {"options": {}, "files": {}},
+                        {**good, "options": {"track_memory": "false"}},
+                        {**good, "files": {"GUIDE.md": False}}):
+            with self.subTest(invalid_type=type(invalid).__name__):
+                manifest.write_text(json.dumps(invalid), encoding="utf-8")
+                for command in ("doctor", "upgrade"):
+                    result = self.cli(command, self.target, ok=False)
+                    self.assertIn("restore or repair", result)
+                    self.assertNotIn("Traceback", result)
+                self.assertEqual(json.loads(manifest.read_bytes()), invalid)
+                self.assertFalse(guide.exists())
+
+    def test_walk_prunes_ignored_directories(self):
+        walk = runpy.run_path(str(ROOT / "starter/tools/check.py"))
+        hidden = self.base / "projects" / "demo" / "node_modules"
+        (hidden / "pkg" / "docs").mkdir(parents=True)
+        (hidden / "pkg" / "docs" / "ignored.md").touch()
+        visible = self.base / "projects" / "demo" / "brief.md"
+        visible.touch()
+        scandir = os.scandir
+        visited = []
+
+        def observe(directory):
+            visited.append(Path(directory))
+            return scandir(directory)
+
+        with patch("os.scandir", observe):
+            self.assertEqual(list(walk["markdown_files"](self.base)), [visible])
+        self.assertFalse(any(path.is_relative_to(hidden) for path in visited))
+
     def test_doctor_flags_secrets_and_bad_skills(self):
         self.cli("init", self.target)
         leak = self.target / "projects" / "notes.md"
@@ -219,7 +256,7 @@ class StarterTests(unittest.TestCase):
                       (self.target / "projects" / "_index.md").read_text())
 
     def test_bundled_skills_pass_spec_check(self):
-        self.assertIn("33 skills", self.cli("check-skills"))
+        self.assertIn("36 skills", self.cli("check-skills"))
 
 
 if __name__ == "__main__":
